@@ -14,6 +14,9 @@ Reads, from docs/dev/sources/:
   editorial notes. The table follows GSBPM 5.1 (5.2 renamed some
   sub-processes, and the table lacks 5.2 Classify and code), so rows are
   matched by number, and the labels and definitions are always those of 5.2.
+  An annotated description that is only the table's 5.1 description (the
+  same words, ignoring case, punctuation and spacing) is legacy text, not an
+  annotation: it gives no editorial note.
 
 The tables replace what is between the markers in docs/terms/index.md; the
 rest of the page is left as it is. Term names are the labels in CamelCase
@@ -106,8 +109,13 @@ def unescape_markdown(text):
     return re.sub(r"\s+", " ", text.replace("**", "")).strip()
 
 
+def words(text):
+    """The words of a text, for comparing: no case, punctuation, quotes, bullets or spacing."""
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
 def annotations(path):
-    """{notation: (label in the table, annotated description)} from the annotation table."""
+    """{notation: (label in the table, annotated description or "" for legacy 5.1 text)} from the table."""
     found, phases = {}, 0
     # split on newlines only: the export has line separators (U+2028 and others) inside cells
     for line in path.read_text(encoding="utf-8").split("\n"):
@@ -115,15 +123,18 @@ def annotations(path):
         if not line.startswith("|") or re.match(r"\|\s*:?-", line) or line.startswith("| Phase |"):
             continue
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))] + [""] * 6
-        phase, sub, annotated = cells[0], cells[2], cells[4]
+        phase, sub, original, annotated = cells[0], cells[2], cells[1] or cells[3], cells[4]
+        annotated = unescape_markdown(annotated)
+        if words(annotated) == words(unescape_markdown(original)):
+            annotated = ""  # the 5.1 description, unchanged
         if phase:
             phases += 1
-            found[str(phases)] = (unescape_markdown(phase), unescape_markdown(annotated))
+            found[str(phases)] = (unescape_markdown(phase), annotated)
         elif sub:
             match = re.match(r"\*\*(\d+\.\d+)\.?\s*(.+?)\*\*", sub)
             if not match:
                 sys.exit(f"{path.name}: cannot read the sub-process {sub!r}")
-            found[match.group(1)] = (match.group(2), unescape_markdown(annotated))
+            found[match.group(1)] = (match.group(2), annotated)
     return found
 
 
@@ -150,6 +161,9 @@ def main():
     for c in concepts:
         if c["notation"] in notes:
             table_label, c["note"] = notes.pop(c["notation"])
+            if not c["note"]:
+                print(f"note: {c['notation']} {c['label']}: the annotation table has only the 5.1 text, "
+                      "no editorial note", file=sys.stderr)
             if re.sub(r"\W", "", table_label.lower().replace("phase", "")) != re.sub(r"\W", "", c["label"].lower()):
                 print(f"note: {c['notation']} is '{table_label}' in the annotation table, "
                       f"'{c['label']}' in GSBPM 5.2", file=sys.stderr)

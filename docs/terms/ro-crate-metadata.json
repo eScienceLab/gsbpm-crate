@@ -471,7 +471,6 @@
       "skos:prefLabel": "Process",
       "skos:notation": "5",
       "skos:definition": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). Some variables could be processed prior to others if they are required for data integration (e.g., geospatial variables if used for that purpose). The Process and Analyse phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the Process and Analyse phases may also commence before the Collect phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
-      "skos:editorialNote": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). The \"Process\" and \"Analyse\" phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is Process 5.1 Integrate data 5.2 Classify and code 5.3 Review and validate 5.4 Edit and impute 5.5 Derive new variables and units 5.6 Calculate weights 5.7 Calculate aggregates 5.8 Finalise data files 20 needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the \"Process\" and \"Analyse\" phases may also commence before the \"Collect\" phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       },
@@ -936,7 +935,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Build"
       },
-      "skos:editorialNote": "This sub-process describes the activities to reuse existing components or build new components needed for the “Process” and “Analyse” phases, as designed in the \"Design\" phase. Services may include dashboard functions and features, information services, transformation functions, geospatial data services, workflow frameworks, provider and metadata management services.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -982,7 +980,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Build"
       },
-      "skos:editorialNote": "This sub-process configures the workflow, systems and transformations used within the business processes, from data collection through to dissemination. In this sub-process, the workflow is configured based on the design created in sub-process 2.6 (Design production systems and workflows). This could include modifying a standardised workflow for a specific purpose, assembling the workflows for the different phases together (possibly with a workflow/business process management system) and configuring systems accordingly",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1051,7 +1048,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Build"
       },
-      "skos:editorialNote": "This sub-process includes the activities to put the assembled and configured processes and services, including modified and newly-created services, into production, ready for use. The activities include: • Producing documentation about the process components, including technical documentation and user manuals; • Training the users on how to operate the process; • Moving the process components into the production environment and ensuring they work as expected in that environment (this activity may also be part of sub-process 3.5 (Test production system)).",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1097,7 +1093,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Collect"
       },
-      "skos:editorialNote": "This sub-process ensures that the people, processes and technology (e.g. web-based applications, GPS system) are ready to collect data and metadata, in all modes as designed. It takes place over a period of time, as it includes the strategy, planning and training activities in preparation for the specific instance of the statistical business process. Where the process is repeated regularly, some (or all) of these activities may not be explicitly required for each iteration. For one-off and new processes, these activities can be lengthy. For survey data, this sub-process includes: • Preparing a collection strategy; • Training collection staff; • Training system using supervised machine learning techniques; • Ensuring collection resources are available (e.g. laptops, collection apps, APIs); • Agreeing on terms with any intermediate collection bodies, (e.g. sub-contractors for computer assisted telephone interviewing, web services); • Configuring collection systems to request and receive the data; • Ensuring the security of data to be collected; • Preparing collection instruments (e.g. printing questionnaires, pre-filling them with existing data, loading questionnaires and data onto interviewers' computers, APIs, web scraping tools); • Providing information for respondents (e.g. drafting letters or brochures explaining the purpose of the survey, notifying respondents when online reporting instruments will be made available); • Translating of materials (e.g. into the different languages spoken or used in the country). For non-survey sources, this sub-process ensures that the necessary processes, systems and confidentiality procedures are in place, to receive or extract the necessary information from the source. This includes: • Evaluating requests to acquire the data and logging the request in a centralised inventory; • Initiating contacts with organisations providing the data, and sending an introductory package with details on the process of acquiring the data; • Checking detailed information about files and metadata with the data provider and receiving a test file to assess if data are fit for use; • Arranging secure channels for the transmission of the data",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1234,7 +1229,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Process"
       },
-      "skos:editorialNote": "Where data are considered incorrect, missing, unreliable or outdated, new values may be inserted or outdated data may be removed in this sub-process. The terms “editing” and “imputation” cover a variety of methods to do this, often using a rule-based approach. Specific steps typically include: • Determining whether to add or change data; • Selecting the method to be used; • Adding/changing data values; • Writing the new data values back to the data set, and flagging them as changed; • Producing metadata on the editing and imputation process.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1280,7 +1274,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Process"
       },
-      "skos:editorialNote": "This sub-process creates weights for unit data records according to the methodology developed in sub-process 2.5 (Design processing and analysis). For example, weights can be used to \"gross-up\" data to make them representative of the target population (e.g. for sample surveys or extracts of scanner data), or to adjust for non-response in total enumerations. In other situations, variables may need weighting for normalisation purposes. It may also include weight correction for benchmarking indicators (e.g. known population totals).",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1464,7 +1457,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
       },
-      "skos:editorialNote": "This sub-process manages the update of systems (e.g. databases) where data and metadata are stored ready for dissemination purposes, including: • Formatting data and metadata ready to be put into output systems; • Loading data and metadata into output systems; • Ensuring data are linked to the relevant metadata. Formatting, loading and linking of metadata should preferably mostly take place in earlier phases, but this sub-process includes a final check that all of the necessary metadata are in place ready for dissemination.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1487,7 +1479,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
       },
-      "skos:editorialNote": "This sub-process produces the dissemination products, as previously designed in sub-process 2.1 (Design outputs), to meet user needs. They could include printed publications, press releases and websites. The products can take many forms including interactive graphics, tables, maps, public-use microdata sets, linked open data and downloadable files. Typical steps include: • Preparing the product components (explanatory texts, tables, charts, maps, quality statements etc.); • Assembling the components into products; • Editing the products and checking that they meet publication standards.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1556,7 +1547,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
       },
-      "skos:editorialNote": "This sub-process ensures that user queries and requests for services such as microdata access are recorded, and that responses are provided within agreed deadlines. These queries and requests should be regularly reviewed to provide an input to the overarching quality management activity, as they can indicate new or changing user needs. Replies to user requests can also be used to populate a knowledge database or a “Frequently Asked Questions” page, that is made publicly available, thus reducing the burden of replying to repeated and/or similar requests from external users. This sub-process also includes managing support to any partner organisations involved in disseminating the products.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
@@ -1625,7 +1615,6 @@
       "skos:broader": {
         "@id": "https://w3id.org/gsbpm-skos/terms#Evaluate"
       },
-      "skos:editorialNote": "This sub-process brings together the necessary decision-making power to form and agree an action plan based on the evaluation report. It should also include consideration of a mechanism for monitoring the impact of those actions, which may, in turn, provide an input to evaluations of future iterations of the process.",
       "skos:inScheme": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
