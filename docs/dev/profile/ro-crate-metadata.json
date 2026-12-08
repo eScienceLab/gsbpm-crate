@@ -275,6 +275,7 @@
     {
       "@id": "#hasConformanceIndicators",
       "@type": "ResourceDescriptor",
+      "name": "Conformance indicators",
       "hasRole": {
         "@id": "https://w3id.org/ro/conformance-indicators"
       },
@@ -312,6 +313,7 @@
       "@id": "#prop_additionalType_Action",
       "@type": "rdf:Property",
       "rdfs:label": "additionalType",
+      "name": "Action: additionalType",
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
@@ -348,6 +350,7 @@
       "@id": "#prop_additionalType_CreateAction",
       "@type": "rdf:Property",
       "rdfs:label": "additionalType",
+      "name": "Create action: additionalType",
       "prov:specializationOf": {
         "@id": "http://schema.org/additionalType"
       },
@@ -390,6 +393,7 @@
     {
       "@id": "#prop_id_MetadataDescriptor",
       "@type": "rdf:Property",
+      "name": "RO-Crate Metadata Descriptor: @id",
       "rdfs:label": "@id",
       "domainIncludes": {
         "@id": "#class_MetadataDescriptor"
@@ -410,6 +414,7 @@
     {
       "@id": "#prop_about_MetadataDescriptor",
       "@type": "rdf:Property",
+      "name": "RO-Crate Metadata Descriptor: about",
       "rdfs:label": "about",
       "prov:specializationOf": {
         "@id": "http://schema.org/about"
@@ -427,6 +432,7 @@
       "@id": "#prop_name_Root",
       "@type": "rdf:Property",
       "rdfs:label": "name",
+      "name": "Root data entity: name",
       "prov:specializationOf": {
         "@id": "http://schema.org/name"
       },
@@ -444,6 +450,7 @@
       "@id": "#prop_description_Root",
       "@type": "rdf:Property",
       "rdfs:label": "description",
+      "name": "Root data entity: description",
       "prov:specializationOf": {
         "@id": "http://schema.org/description"
       },
@@ -460,6 +467,7 @@
       "@id": "#prop_datePublished_Root",
       "@type": "rdf:Property",
       "rdfs:label": "datePublished",
+      "name": "Root data entity: datePublished",
       "prov:specializationOf": {
         "@id": "http://schema.org/datePublished"
       },
@@ -477,6 +485,7 @@
       "@id": "#prop_license_Root",
       "@type": "rdf:Property",
       "rdfs:label": "license",
+      "name": "Root data entity: license",
       "prov:specializationOf": {
         "@id": "http://schema.org/license"
       },
@@ -499,6 +508,7 @@
       "@id": "#prop_conformsTo_Root",
       "@type": "rdf:Property",
       "rdfs:label": "conformsTo",
+      "name": "Root data entity: conformsTo",
       "prov:specializationOf": {
         "@id": "http://purl.org/dc/terms/conformsTo"
       },

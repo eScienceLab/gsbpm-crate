@@ -276,12 +276,12 @@ def masp_rules(folder, base, profile_iri):
                  "name": "RO-Crate Metadata Descriptor",
                  "rdfs:comment": "The metadata descriptor, which identifies the root data entity.",
                  "prov:specializationOf": {"@id": SCHEMA + "CreativeWork"}, "sh:minCount": 1, "sh:maxCount": 1},
-                {"@id": "#prop_id_MetadataDescriptor", "@type": "rdf:Property", "rdfs:label": "@id",
+                {"@id": "#prop_id_MetadataDescriptor", "@type": "rdf:Property", "name": "RO-Crate Metadata Descriptor: @id", "rdfs:label": "@id",
                  "domainIncludes": {"@id": "#class_MetadataDescriptor"},
                  "rangeIncludes": {"@id": "#value_metadata_id"}, "sh:minCount": 1, "sh:maxCount": 1},
                 {"@id": "#value_metadata_id", "@type": "PropertyValue", "name": "Metadata descriptor identifier",
                  "value": "ro-crate-metadata.json", "sh:minCount": 1},
-                {"@id": "#prop_about_MetadataDescriptor", "@type": "rdf:Property", "rdfs:label": "about",
+                {"@id": "#prop_about_MetadataDescriptor", "@type": "rdf:Property", "name": "RO-Crate Metadata Descriptor: about", "rdfs:label": "about",
                  "prov:specializationOf": {"@id": SCHEMA + "about"},
                  "domainIncludes": {"@id": "#class_MetadataDescriptor"},
                  "rangeIncludes": {"@id": class_id}, "sh:minCount": 1, "sh:maxCount": 1},
@@ -299,7 +299,8 @@ def masp_rules(folder, base, profile_iri):
             comment = prop["description"]
             if prop["level"] != "MUST":
                 comment = f"{prop['level']}: {comment}" if comment else prop["level"]
-            rule = {"@id": prop_id, "@type": "rdf:Property", "rdfs:label": prop["key"]}
+            rule = {"@id": prop_id, "@type": "rdf:Property", "rdfs:label": prop["key"],
+                    "name": f"{entity['name']}: {prop['key']}"}
             if prop["key"] != "@id":
                 rule["prov:specializationOf"] = {"@id": resolve(prop["key"], prefixes, terms)}
             if comment:
@@ -385,7 +386,7 @@ def profile_crate(folder, version, base, token):
                         "use are described here; all of them are on the terms page.",
          "url": base + "terms/", "hasDefinedTerm": [{"@id": t["@id"]} for t in used_terms]},
         *used_terms,
-        {"@id": "#hasConformanceIndicators", "@type": "ResourceDescriptor",
+        {"@id": "#hasConformanceIndicators", "@type": "ResourceDescriptor", "name": "Conformance indicators",
          "hasRole": {"@id": "https://w3id.org/ro/conformance-indicators"}, "hasArtifact": {"@id": "#indicators"}},
         {"@id": "#indicators", "@type": "ItemList", "name": "Supported conformsTo identifiers",
          "itemListElement": [{"@id": iri}]},
