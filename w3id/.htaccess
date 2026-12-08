@@ -16,6 +16,10 @@ RewriteCond %{HTTP_ACCEPT} application/ld\+json [OR]
 RewriteCond %{HTTP_ACCEPT} application/json
 RewriteRule ^terms/?$ https://esciencelab.github.io/gsbpm-crate/terms/ro-crate-metadata.json [R=303,L]
 
+# The terms, asked for as Turtle: the SKOS concept scheme.
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^terms/?$ https://esciencelab.github.io/gsbpm-crate/terms/terms.ttl [R=303,L]
+
 # Anything else goes to the same path on GitHub Pages: the landing page, a
 # version (https://w3id.org/gsbpm-skos/0.1), the development version, the terms
 # page (a term https://w3id.org/gsbpm-skos/terms#Name arrives as /terms; the
