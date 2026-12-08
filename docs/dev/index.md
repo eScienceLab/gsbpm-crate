@@ -22,8 +22,26 @@ signposting:
 
 ## Overview
 
-TODO: what this profile is for: which RO-Crates follow it, who makes them,
-who uses them, and what it adds to [RO-Crate 1.3](https://w3id.org/ro/crate/1.3).
+The [Generic Statistical Business Process Model](https://unece.github.io/GSBPM-5.2/)
+(GSBPM) v5.2, published by the UNECE High-Level Group for the Modernisation of
+Official Statistics, describes the phases, sub-processes and overarching
+activities of producing official statistics. The CLIMATE-ADAPT4EOSC project
+uses it as a common language for the activities of any organisation that
+collects, manages or distributes data, without changing the model itself:
+its descriptions are enriched with annotations (`skos:editorialNote`) for use
+outside the statistical community.
+
+This profile publishes GSBPM v5.2 as a vocabulary, the term set
+`https://w3id.org/gsbpm-skos/` (to be published as SKOS), and lets
+[RO-Crate 1.3](https://w3id.org/ro/crate/1.3) crates refer to its phases and
+sub-processes. It does not prescribe how the terms are used: it says how a
+crate claims to use them, and suggests one place to put them, the
+`additionalType` of an action.
+
+GSBPM is © UNECE, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). If you re-use all
+or part of it, please attribute it to the United Nations Economic Commission
+for Europe (UNECE), on behalf of the international statistical community.
 
 ## Using the profile
 
@@ -59,6 +77,20 @@ using the Profile Crate.
 
 ## Examples
 
-- [Hello world](examples/hello-world/ro-crate-metadata.json)
-  (<a href="examples/hello-world/ro-crate-preview.html">preview</a>):
-  the smallest crate that follows the profile.
+- [Minimal](examples/minimal/ro-crate-metadata.json)
+  (<a href="examples/minimal/ro-crate-preview.html">preview</a>):
+  one action typed with GSBPM sub-process 1.1, *Identify needs*.
+
+## Sources
+
+The Profile Crate includes the sources of the vocabulary:
+
+- <a href="profile/sources/GSBPM%20v5.2%20(CES%20endorsed).pdf">GSBPM v5.2</a>
+  (<a href="profile/sources/GSBPM%20v5.2%20(CES%20endorsed).docx">Word</a>),
+  as endorsed by the Conference of European Statisticians, from
+  [UNECE](https://unece.org/statistics/gsbpm-v5.2); also online as
+  [HTML](https://unece.github.io/GSBPM-5.2/).
+- <a href="profile/sources/GSBPM%20annotation.docx.md">GSBPM 5.2 annotations</a>,
+  a draft for review by Hilde Orten (Sikt) and Arofan Gregory (CODATA): the
+  annotated descriptions of the phases and sub-processes, with reviewers'
+  comments.

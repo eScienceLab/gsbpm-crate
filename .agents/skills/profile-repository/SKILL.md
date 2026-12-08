@@ -23,6 +23,8 @@ Edit only the sources; regenerate the rest with
 | `docs/dev/index.md`: the specification; its front matter holds the profile's name, description, licence, authors and date | `docs/dev/profile/ro-crate-metadata.json`: the Profile Crate with the MASP rules |
 | `docs/dev/entities/*.md`: one page per kind of entity | `docs/dev/profile/shacl/<token>/dev/`: SHACL for rocrate-validator |
 | `docs/dev/entities/context.yaml`: IRIs of non-schema.org terms | `docs/terms/ro-crate-metadata.json`: the terms crate |
+| `docs/dev/entities/profile-crate.json`: hand-written entities merged into the Profile Crate | `docs/dev/profile/sources/...`: copies of the files they describe |
+| `docs/dev/sources/`: those files | |
 | `docs/terms/index.md`: the profile's own terms, a table | the site, rules pages and previews (built in CI) |
 | `docs/dev/examples/<name>/`: valid example crates | |
 | `tests/fixtures/<name>/`: invalid crates, each breaking one requirement | |
@@ -122,6 +124,12 @@ the class rule, `rangeIncludes` the Value, `sh:minCount` for MUST and
   property required breaks existing crates: say so.
 - **Change the profile's name, description, authors or licence**: the front
   matter of `docs/dev/index.md`.
+- **Anything else in the Profile Crate** (sources, `isBasedOn`, contributors,
+  a vocabulary): entities in `docs/dev/entities/profile-crate.json`. An
+  entity with a generated `@id` (the root is `<base>dev`) adds its values to
+  it; a `File` with a relative `@id` is a file in `docs/dev/`, copied into
+  `profile/` by `generate`. See "Hand-written entities in the Profile Crate"
+  in DEVELOPMENT.md.
 - **A term of the profile's own** (when no existing term fits, after asking):
   a row `| Term | Kind | Description | Mappings | Status |` in a table of
   `docs/terms/index.md`, such as

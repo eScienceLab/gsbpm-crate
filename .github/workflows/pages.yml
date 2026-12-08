@@ -78,10 +78,11 @@ jobs:
             sed 's|rel="describedby" href="ro-crate-metadata.json"|rel="describedby" href="../ro-crate-metadata.json"|' \
               "$work/index.html" > "$folder/rules/index.html"
           done
-      - name: Copy the Markdown payload files of examples
+      - name: Copy the Markdown payload files of examples and Profile Crates
         run: |
           # mkdocs.yml excludes them so they are not rendered as pages
-          (cd docs && find . -path './*/examples/*' -name '*.md' | xargs -r cp --parents -t ../site/)
+          (cd docs && find . \( -path './*/examples/*' -o -path './*/profile/*' \) -name '*.md' -print0 \
+            | xargs -0 -r cp --parents -t ../site/)
       - name: Generate RO-Crate previews
         run: |
           find site -name ro-crate-metadata.json | while read -r crate; do

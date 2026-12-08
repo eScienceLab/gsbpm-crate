@@ -6,7 +6,10 @@
     ".agents/**",
     "site/**",
     ".venv/**",
-    ".conda_env/**"
+    ".conda_env/**",
+    // payload files: sources as they were received, and their generated copies
+    "docs/*/sources/**",
+    "docs/*/profile/**"
   ],
   "config": {
     // Check likely markup errors without enforcing unrelated style rules.

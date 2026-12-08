@@ -92,6 +92,7 @@ changes:
    | Where a type or property outside schema.org comes from | `docs/dev/entities/context.yaml` |
    | A term of the profile's own | the table in `docs/terms/index.md` (see below) |
    | Examples and invalid test crates | `docs/dev/examples/<name>/`, `tests/fixtures/<name>/` |
+   | Anything else in the Profile Crate: sources, `isBasedOn`, people, a vocabulary | `docs/dev/entities/profile-crate.json`, with the files it describes in `docs/dev/` (see [Hand-written entities](#hand-written-entities-in-the-profile-crate)) |
 
 2. **Regenerate** (needs only the Python packages, see
    [Building and checking locally](#building-and-checking-locally)):
@@ -303,6 +304,8 @@ Example prompts, from getting oriented to releasing:
 | `docs/dev/entities/<Name>.md` | One file per kind of entity, with its properties table: shown in the specification's Requirements, and the source of the MASP rules |
 | `hooks/entities.py` | Shows the entity pages inside the specification when the site is built |
 | `docs/dev/entities/context.yaml` | IRIs of the types and properties the entity pages use that are not schema.org |
+| `docs/dev/entities/profile-crate.json` | Hand-written entities merged into the Profile Crate (sources, people, vocabularies) |
+| `docs/dev/sources/` | Files the hand-written entities describe, copied into `profile/` by `generate` |
 | `docs/dev/profile/ro-crate-metadata.json` | The Profile Crate with the MASP rules, generated from the specification's front matter and the entity pages; committed |
 | `docs/dev/profile/shacl/<token>/dev/` | SHACL generated from the MASP rules; committed |
 | `docs/dev/examples/<name>/` | Example RO-Crates that follow the profile, published on the site |
@@ -463,6 +466,28 @@ by itself. The profile's own details (name, description, licence,
 authors) are at the top of `docs/dev/index.md`. After any change, run
 `python scripts/profile_tool.py generate`, then `validate`. With Copilot,
 the *add-entity* and *add-property* agents do this for you.
+
+## Hand-written entities in the Profile Crate
+
+The Profile Crate is generated, so anything it should say beyond the rules
+goes into `docs/dev/entities/profile-crate.json`: a JSON-LD document whose
+`@graph` lists entities, as in any `ro-crate-metadata.json`, without a
+`@context` (the generated crate's context applies). `generate` merges them
+into the Profile Crate:
+
+- An entity with a new `@id` is added as it is.
+- An entity with the `@id` of a generated one adds its values: a property
+  the generated entity lacks is set, and the values of one it has are added
+  to its values. Use the version's IRI, `<base>dev`, to add to the root,
+  such as `hasPart`, `isBasedOn` or `hasResource`; `release` rewrites it to
+  the released version's IRI.
+- A `File` with a relative `@id`, such as `sources/GSBPM%20v5.2.pdf`, is a
+  file of the version folder (`docs/dev/sources/GSBPM v5.2.pdf`). `generate`
+  copies it into `profile/` next to the Profile Crate, and fails if it is
+  missing. Only the copy is published on the site; git stores the two
+  copies once.
+
+`profile/` is generated as a whole: never put files there by hand.
 
 ## Branches, pull requests and pushing
 
