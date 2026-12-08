@@ -31,7 +31,8 @@ the international statistical community.
 Each term's IRI is `https://w3id.org/gsbpm-skos/terms#<Name>`, the same
 in every version of the profile. A term never changes its meaning; a term
 that is no longer used is deprecated, not removed. The terms are also
-available as an [RO-Crate](ro-crate-metadata.json).
+available as an [RO-Crate](ro-crate-metadata.json)
+(<a href="ro-crate-preview.html">preview</a>).
 
 <!-- Add the profile's own terms to a table like this one, outside this
 comment; a page may have several, such as one for classes and one for
