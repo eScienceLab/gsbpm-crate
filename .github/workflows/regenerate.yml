@@ -22,18 +22,19 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - run: python scripts/gsbpm_terms.py
       - run: python scripts/profile_tool.py generate
       - name: Commit and push
         id: commit
         run: |
-          git add -A docs/dev/profile docs/terms/ro-crate-metadata.json
+          git add -A docs/dev/profile docs/terms/index.md docs/terms/ro-crate-metadata.json docs/terms/terms.ttl
           if git diff --cached --quiet; then
             echo "The generated files are already up to date; nothing to commit." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Regenerate the Profile Crate, SHACL and terms crate"
+          git commit -m "Regenerate the GSBPM terms, Profile Crate, SHACL, terms crate and SKOS"
           # a protected branch (such as main with a ruleset) refuses this push:
           # run the workflow on the pull request's branch instead
           git push

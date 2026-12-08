@@ -39,12 +39,15 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Regenerate the Profile Crate, SHACL and terms crate
+      - name: Regenerate the GSBPM terms, Profile Crate, SHACL, terms crate and SKOS
         # the checks and the site use files generated from the sources, even if the committed
-        # ones are out of date; a warning says so, and the Regenerate profile workflow fixes it
+        # ones are out of date; a warning says so, and the Regenerate profile workflow fixes it.
+        # gsbpm_terms.py writes the terms tables from docs/dev/sources/; generate then writes
+        # the terms crate and the SKOS Turtle, docs/terms/terms.ttl, from them
         run: |
+          python scripts/gsbpm_terms.py
           python scripts/profile_tool.py generate
-          stale=$(git status --porcelain -- docs/dev/profile docs/terms/ro-crate-metadata.json)
+          stale=$(git status --porcelain -- docs/dev/profile docs/terms)
           if [ -n "$stale" ]; then
             message="The committed generated files are out of date: run python scripts/profile_tool.py generate and commit, or run Actions → Regenerate profile on this branch. The regenerated files are in the regenerated-files artifact."
             echo "::warning title=Generated files out of date::$message"
@@ -58,12 +61,25 @@ jobs:
           name: regenerated-files
           path: |
             docs/dev/profile/
+            docs/terms/index.md
             docs/terms/ro-crate-metadata.json
+            docs/terms/terms.ttl
       - name: Check generated files, releases and terms
         run: python scripts/profile_tool.py check
       - name: Validate the examples and fixtures
         run: python scripts/profile_tool.py validate
       - run: python -m mkdocs build --strict
+      - name: Check the SKOS Turtle
+        # published at terms/terms.ttl (w3id: Accept text/turtle on /terms); rdflib comes with rocrate-validator
+        run: |
+          python - <<'PY'
+          import rdflib
+          from rdflib.namespace import RDF, SKOS
+          g = rdflib.Graph().parse("site/terms/terms.ttl", format="turtle")
+          concepts = set(g.subjects(RDF.type, SKOS.Concept))
+          assert concepts, "no skos:Concept in site/terms/terms.ttl"
+          print(f"site/terms/terms.ttl: {len(g)} triples, {len(concepts)} concepts")
+          PY
       - name: Generate documentation of the MASP rules
         run: |
           # one rules page for the Profile Crate of each version, in <version>/profile/rules/

@@ -789,7 +789,8 @@ def check_generated(base, token):
             if (not TERMS_CRATE.exists() or TERMS_CRATE.read_text(encoding="utf-8") != dump(crate)
                     or skos != TERMS_SKOS.exists()
                     or (skos and TERMS_SKOS.read_text(encoding="utf-8") != skos_turtle(crate))):
-                errors.append("docs/terms/ro-crate-metadata.json is out of date with docs/terms/index.md: "
+                errors.append("docs/terms/ro-crate-metadata.json" + (" or terms.ttl (SKOS)" if skos else "")
+                              + " is out of date with docs/terms/index.md: "
                               "run python scripts/profile_tool.py generate")
         except EntityError as e:
             errors.append(str(e))
