@@ -39,6 +39,7 @@ DOCS = ROOT / "docs"
 DEV = DOCS / "dev"
 FIXTURES = ROOT / "tests" / "fixtures"
 TERMS_CRATE = DOCS / "terms" / "ro-crate-metadata.json"
+TERMS_SKOS = DOCS / "terms" / "terms.ttl"
 TERMS_PAGE = DOCS / "terms" / "index.md"
 LANDING = DOCS / "index.md"
 RELEASES_MARKER = '<!-- releases: "scripts/profile_tool.py release" adds each release here, newest first -->'
@@ -471,6 +472,8 @@ def generate_version(folder, version, base, token):
 # --- terms: Markdown table to the terms crate ---------------------------------------
 
 TERM_COLUMNS = ["term", "kind", "description", "mappings", "status"]
+# optional columns after Status, for a SKOS concept scheme (skos: true in the front matter)
+SKOS_COLUMNS = ["label", "notation", "broader", "editorial note"]
 TERM_KINDS = {"class": "rdfs:Class", "property": "rdf:Property", "value": None}
 MATCHES = {"exact": "skos:exactMatch", "close": "skos:closeMatch", "broad": "skos:broadMatch",
            "narrow": "skos:narrowMatch", "related": "skos:relatedMatch"}
@@ -508,7 +511,8 @@ def parse_terms_page(path):
             continue
         if header[:len(TERM_COLUMNS)] != TERM_COLUMNS or all(re.fullmatch(r":?-+:?", c) for c in row):
             continue
-        rows.append(dict(zip(TERM_COLUMNS, row + [""] * (len(TERM_COLUMNS) - len(row)))))
+        row = dict(zip(header, row + [""] * (len(header) - len(row))))
+        rows.append({c: row.get(c, "") for c in TERM_COLUMNS + SKOS_COLUMNS})
     return meta, name, " ".join(paragraph), rows
 
 
@@ -534,6 +538,7 @@ def terms_crate(base):
     if not meta.get("license"):
         raise EntityError("docs/terms/index.md: front matter license is missing")
     license_ = meta["license"] if isinstance(meta["license"], dict) else {"id": meta["license"]}
+    skos = bool(meta.get("skos"))
     own = {}
     for row in rows:
         code = plain(row["term"])
@@ -555,6 +560,8 @@ def terms_crate(base):
                 "name": code, "termCode": code, "description": row["description"],
                 "inDefinedTermSet": {"@id": set_iri}}
         try:
+            if skos:
+                skos_term(term, row, own, set_iri)
             for part in [p for p in re.split(r"\s*(?:;|<br\s*/?>)\s*", row["mappings"]) if p.strip()]:
                 match = re.fullmatch(r"(\w+):\s+(.+)", part.strip())
                 if not match or match.group(1).lower() not in MATCHES:
@@ -588,14 +595,105 @@ def terms_crate(base):
             "datePublished": str(meta.get("date") or "TODO: set date in the front matter"),
             "license": {"@id": license_["id"]},
             "hasDefinedTerm": [{"@id": t["@id"]} for t in terms]}
+    extra = []
+    # sources the terms are based on: front matter sources: [{id: <IRI>, name: ...}]
+    sources = [x if isinstance(x, dict) else {"id": x} for x in as_list(meta.get("sources"))]
+    if sources:
+        root["isBasedOn"] = [{"@id": x["id"]} for x in sources]
+        extra += [{"@id": x["id"], "@type": "CreativeWork", "name": x.get("name") or x["id"]} for x in sources]
+    if skos:
+        skos_scheme(root, terms)
+        root["hasPart"] = {"@id": TERMS_SKOS.name}
+        extra.append({"@id": TERMS_SKOS.name, "@type": "File", "name": f"{name}, SKOS",
+                      "description": "The same terms as a SKOS concept scheme, generated from the terms page.",
+                      "encodingFormat": ["text/turtle", {"@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/874"}],
+                      "conformsTo": {"@id": "http://www.w3.org/2004/02/skos/core"}})
     context = [RO_CRATE + "/context", {k: TERM_PREFIXES[k] for k in ("rdf", "rdfs", "owl", "dct", "skos")}]
     return {"@context": context, "@graph": [
         {"@id": "ro-crate-metadata.json", "@type": "CreativeWork",
          "conformsTo": {"@id": RO_CRATE}, "about": {"@id": set_iri}},
         root,
         {"@id": license_["id"], "@type": "CreativeWork", "name": license_.get("name") or license_["id"]},
+        *extra,
         *terms,
     ]}
+
+
+def skos_term(term, row, own, set_iri):
+    """Add the SKOS columns of a terms page row (Label, Notation, Broader, Editorial note) to a term."""
+    term["@type"].append("skos:Concept")
+    if row["label"]:
+        term["name"] = term["skos:prefLabel"] = plain(row["label"])
+    if row["notation"]:
+        term["skos:notation"] = plain(row["notation"])
+    term["skos:definition"] = term["description"]
+    if row["broader"]:
+        term["skos:broader"] = [{"@id": term_iri(b, {}, own)} for b in re.split(r"\s*,\s*", row["broader"])]
+    if row["editorial note"]:
+        term["skos:editorialNote"] = row["editorial note"]
+    term["skos:inScheme"] = {"@id": set_iri}
+
+
+def skos_scheme(root, terms):
+    """Make the term set a SKOS concept scheme: narrower links and top concepts."""
+    root["@type"].append("skos:ConceptScheme")
+    by_id = {t["@id"]: t for t in terms}
+    for t in terms:
+        for b in as_list(t.get("skos:broader")):
+            if b["@id"] in by_id:
+                narrower = by_id[b["@id"]]
+                narrower["skos:narrower"] = as_list(narrower.get("skos:narrower")) + [{"@id": t["@id"]}]
+    top = [{"@id": t["@id"]} for t in terms if "skos:Concept" in t["@type"] and not t.get("skos:broader")]
+    for t in terms:
+        if {"@id": t["@id"]} in top:
+            t["skos:topConceptOf"] = {"@id": root["@id"]}
+    root["skos:hasTopConcept"] = top
+
+
+def ttl_literal(text, lang="en"):
+    escaped = text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
+    return f'"{escaped}"' + (f"@{lang}" if lang else "")
+
+
+def skos_turtle(crate):
+    """docs/terms/terms.ttl: the SKOS concept scheme of a terms crate, without a JSON-LD processor."""
+    graph = crate["@graph"]
+    root = next(e for e in graph if "skos:ConceptScheme" in as_list(e.get("@type")))
+    concepts = [e for e in graph if "skos:Concept" in as_list(e.get("@type"))]
+    out = ["@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
+           "@prefix dct: <http://purl.org/dc/terms/> .", "",
+           "# Generated by scripts/profile_tool.py from docs/terms/index.md: do not edit.", ""]
+
+    def node(iri, props):
+        lines = [f"    {k} {', '.join(v)}" for k, v in props if v]
+        return f"<{iri}>\n" + " ;\n".join(lines) + " .\n"
+
+    def refs(value):
+        return [f"<{r['@id']}>" for r in as_list(value)]
+    out.append(node(root["@id"], [
+        ("a", ["skos:ConceptScheme"]), ("dct:title", [ttl_literal(root["name"])]),
+        ("dct:description", [ttl_literal(root["description"])]), ("dct:license", refs(root.get("license"))),
+        ("dct:source", refs(root.get("isBasedOn"))), ("skos:hasTopConcept", refs(root.get("skos:hasTopConcept")))]))
+    for c in concepts:
+        out.append(node(c["@id"], [
+            ("a", ["skos:Concept"]), ("skos:prefLabel", [ttl_literal(c["name"])]),
+            ("skos:notation", [ttl_literal(c["skos:notation"], None)] if c.get("skos:notation") else []),
+            ("skos:definition", [ttl_literal(c["description"])]),
+            ("skos:editorialNote", [ttl_literal(c["skos:editorialNote"])] if c.get("skos:editorialNote") else []),
+            ("skos:inScheme", refs(c.get("skos:inScheme"))), ("skos:topConceptOf", refs(c.get("skos:topConceptOf"))),
+            ("skos:broader", refs(c.get("skos:broader"))), ("skos:narrower", refs(c.get("skos:narrower"))),
+            *((k, refs(c.get(k))) for k in MATCHES.values())]))
+    return "\n".join(out)
+
+
+def write_terms(base):
+    """Write the terms crate and, for a SKOS terms page, its Turtle."""
+    crate = terms_crate(base)
+    TERMS_CRATE.write_text(dump(crate), encoding="utf-8")
+    if any("skos:ConceptScheme" in as_list(e.get("@type")) for e in crate["@graph"]):
+        TERMS_SKOS.write_text(skos_turtle(crate), encoding="utf-8")
+    elif TERMS_SKOS.exists():
+        TERMS_SKOS.unlink()
 
 
 def term_set_name():
@@ -615,7 +713,7 @@ def regenerate(base, token):
     """Write docs/dev/profile/ and the terms crate from their sources."""
     try:
         if TERMS_PAGE.exists():
-            TERMS_CRATE.write_text(dump(terms_crate(base)), encoding="utf-8")
+            write_terms(base)
         generate_version(DEV, "dev", base, token)
     except EntityError as e:
         sys.exit(f"error: {e}")
@@ -686,8 +784,11 @@ def check_generated(base, token):
     """docs/dev/profile/ and the terms crate must be what generate writes."""
     if TERMS_PAGE.exists():
         try:
-            if (not TERMS_CRATE.exists()
-                    or TERMS_CRATE.read_text(encoding="utf-8") != dump(terms_crate(base))):
+            crate = terms_crate(base)
+            skos = any("skos:ConceptScheme" in as_list(e.get("@type")) for e in crate["@graph"])
+            if (not TERMS_CRATE.exists() or TERMS_CRATE.read_text(encoding="utf-8") != dump(crate)
+                    or skos != TERMS_SKOS.exists()
+                    or (skos and TERMS_SKOS.read_text(encoding="utf-8") != skos_turtle(crate))):
                 errors.append("docs/terms/ro-crate-metadata.json is out of date with docs/terms/index.md: "
                               "run python scripts/profile_tool.py generate")
         except EntityError as e:

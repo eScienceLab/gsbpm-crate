@@ -172,6 +172,22 @@ description, and the front matter holds its licence and date. `generate`
 writes the terms crate, `docs/terms/ro-crate-metadata.json`, from the
 tables, and the site gives each row the anchor its IRI ends in.
 
+**Terms as a SKOS concept scheme.** With `skos: true` in the terms page's
+front matter, the terms are SKOS concepts in a concept scheme, and a table
+may have four more columns after Status: *Label* (`skos:prefLabel`, and the
+term's `name`), *Notation* (`skos:notation`), *Broader* (the term names of
+its broader concepts, `skos:broader`; `skos:narrower` and the top concepts
+follow) and *Editorial note* (`skos:editorialNote`). The Description is also
+the `skos:definition`. `generate` then also writes `docs/terms/terms.ttl`,
+the concept scheme in Turtle. Front matter `sources: [{id: <IRI>, name: ...}]`
+lists what the terms are based on (`isBasedOn`, `dct:source`).
+
+In this profile, the tables of GSBPM terms are written by
+`python scripts/gsbpm_terms.py` from `docs/dev/sources/`: labels, numbers,
+hierarchy and definitions from the GSBPM 5.2 Word document, editorial notes
+from the annotation table (matched by number). Edit the sources and run it
+again, then `generate`; do not edit those tables by hand.
+
 Entity pages can then use the term by its name (`types: [CreativeWork,
 LabNote]`, or `hasNote` in the Property column), without an entry in
 `context.yaml` (which, if it lists the same name, wins). The Profile Crate
@@ -310,7 +326,8 @@ Example prompts, from getting oriented to releasing:
 | `docs/dev/profile/shacl/<token>/dev/` | SHACL generated from the MASP rules; committed |
 | `docs/dev/examples/<name>/` | Example RO-Crates that follow the profile, published on the site |
 | `docs/<version>/` | A released version: a frozen copy of `docs/dev/`, never changed |
-| `docs/terms/` | The terms, the same for every version: `index.md` (the source, a table of terms) and the generated terms crate `ro-crate-metadata.json` |
+| `docs/terms/` | The terms, the same for every version: `index.md` (the source, a table of terms), the generated terms crate `ro-crate-metadata.json` and SKOS `terms.ttl` |
+| `scripts/gsbpm_terms.py` | Writes the GSBPM terms tables of `docs/terms/index.md` from `docs/dev/sources/` |
 | `hooks/terms.py` | Gives each term on the terms page the anchor its IRI ends in |
 | `w3id/` | The redirects to submit to w3id.org for permanent identifiers |
 | `scripts/profile_tool.py` | Generates the Profile Crate, SHACL and terms crate; releases a version; runs the checks and validators |

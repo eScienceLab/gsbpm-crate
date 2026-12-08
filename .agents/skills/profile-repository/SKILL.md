@@ -142,6 +142,12 @@ the class rule, `rangeIncludes` the Value, `sh:minCount` for MUST and
   entry; the Profile Crate then describes it (`DefinedTerm`, in the
   `DefinedTermSet` `<base>terms`). Crates using it must map it in their
   `@context`. Never remove or redefine a released term: deprecate it.
+- **GSBPM terms** (this profile): the tables between the `gsbpm-terms`
+  markers of `docs/terms/index.md` are written by `scripts/gsbpm_terms.py`
+  from `docs/dev/sources/` (GSBPM 5.2 Word document for labels, numbers,
+  hierarchy and definitions; the annotation table for editorial notes); the
+  page has `skos: true`, so `generate` also writes the SKOS
+  `docs/terms/terms.ttl`. Do not edit those tables by hand.
 - **The site menu** builds itself from `docs/.nav.yml` and
   `docs/dev/.nav.yml` (released versions appear by pattern), and shows the
   specification's outline, including each entity. Do not add pages to
