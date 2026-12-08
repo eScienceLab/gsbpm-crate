@@ -471,8 +471,10 @@ More explanation, examples and advice, for readers only.
   - *Count*: how many values, `1`, `0..1`, `1..*` or `0..*`.
   - *Value*: `text`, `date`, `datetime`, `number`, `integer`, `boolean` or
     `url`; a link to another entity page (the value must be that kind of
-    entity); `this profile` (the profile's IRI); `any IRI`; an `<IRI>`; a
-    `"literal"`; or a `/regex/`. Combine alternatives with `or`. Leave it
+    entity); `this profile` (the profile's IRI); `one of the terms` (a term
+    of the terms page: an `ItemList` of all of them, which editors such as
+    wpsld and Crate-O offer as choices, with each term described in the
+    Profile Crate); `any IRI`; an `<IRI>`; a `"literal"`; or a `/regex/`. Combine alternatives with `or`. Leave it
     empty to accept any value.
   - *Description*: what the property means for this kind of entity.
 - **Words that are not schema.org**: a type or property without a prefix is

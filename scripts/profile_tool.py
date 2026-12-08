@@ -219,13 +219,19 @@ def parse_entity(path):
     return entity
 
 
+TERMS_LIST = "#terms"
+
+
 def parse_value(text, entity, entities, prefixes, terms, profile_iri):
     """rangeIncludes entries and PropertyValue entities for a Value cell."""
     ranges, values = [], []
     for part in [p.strip() for p in re.split(r"\s+or\s+", text) if p.strip()]:
         link = re.fullmatch(r"\[[^\]]*\]\(([^)#]+\.md)\)", part)
         literal = plain(part)
-        if link:
+        if literal.lower() == "one of the terms":
+            # the ItemList of all the terms on the terms page, which editors offer as choices
+            ranges.append({"@id": TERMS_LIST})
+        elif link:
             target = Path(link.group(1)).name
             if target not in entities:
                 raise EntityError(f"{entity['file']}: links to {target}, which is not an entity page")
@@ -244,7 +250,8 @@ def parse_value(text, entity, entities, prefixes, terms, profile_iri):
             values.append({"name": literal, "value": literal[1:-1]})
         else:
             raise EntityError(f"{entity['file']}: value {part!r} is not a type (text, date, ...), a link to "
-                             "an entity page, 'this profile', 'any IRI', <IRI>, \"literal\" or /regex/")
+                             "an entity page, 'this profile', 'one of the terms', 'any IRI', <IRI>, "
+                             "\"literal\" or /regex/")
     return ranges, values
 
 
@@ -313,6 +320,13 @@ def masp_rules(folder, base, profile_iri):
             if prop["max"] is not None:
                 rule["sh:maxCount"] = prop["max"]
             rules.append(rule)
+    if any(TERMS_LIST in json.dumps(r) for r in rules):
+        own = parse_terms_page(TERMS_PAGE)[3] if TERMS_PAGE.exists() else []
+        if not own:
+            raise EntityError(f"{folder.name}/entities: 'one of the terms' needs terms on docs/terms/index.md")
+        rules.append({"@id": TERMS_LIST, "@type": "ItemList", "name": f"{term_set_name()}",
+                      "description": "The terms of the profile's term set, in the order of the terms page.",
+                      "itemListElement": [{"@id": f"{base}terms#{plain(row['term'])}"} for row in own]})
     if not any(s["root"] for s in entities.values()):
         warnings.append(f"{folder.name}/entities: no entity page has root: true, so the profile "
                         "says nothing about the root data entity")

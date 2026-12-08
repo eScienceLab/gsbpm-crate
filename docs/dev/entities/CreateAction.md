@@ -18,4 +18,4 @@ validators do not treat a `CreateAction` as an `Action`.
 
 | Property         | Level | Count | Value                                          | Description                                                     |
 |------------------|-------|-------|------------------------------------------------|-----------------------------------------------------------------|
-| `additionalType` | MAY   | 0..*  | /^https:\/\/w3id\.org\/gsbpm-skos\/terms#.+/ or url | The GSBPM phase, sub-process or overarching activity, or other types. |
+| `additionalType` | MAY   | 0..*  | one of the terms or url | The GSBPM phase, sub-process or overarching activity, or other types. |
