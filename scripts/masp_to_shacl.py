@@ -270,7 +270,9 @@ def main(argv):
                     q += [f"sh:qualifiedMinCount {vmin}"] if vmin else []
                     q += [f"sh:qualifiedMaxCount {vmax}"] if vmax is not None else []
                     q.append(f"sh:message {lit(f'{label}: {plabel} must have {vmin or 0} to {upto} values matching {r} (MASP rule {rule})')}")
-                    qualified.append("    sh:property [\n        " + " ;\n        ".join(q) + " ;\n    ]")
+                    # without counts there is nothing to count (and SHACL needs one of them)
+                    if vmin or vmax is not None:
+                        qualified.append("    sh:property [\n        " + " ;\n        ".join(q) + " ;\n    ]")
                     value_shapes.append(vshape)
                 elif "ItemList" in rtypes:
                     members = [ctx.expand(e, vocab=False) or e for e in ids(target.get("itemListElement"))]

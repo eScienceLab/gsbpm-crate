@@ -297,8 +297,7 @@
       "@id": "#value_additionalType_Action",
       "@type": "PropertyValue",
       "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "sh:minCount": 1
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/"
     },
     {
       "@id": "#prop_additionalType_Action",
@@ -334,8 +333,7 @@
       "@id": "#value_additionalType_CreateAction",
       "@type": "PropertyValue",
       "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "sh:minCount": 1
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/"
     },
     {
       "@id": "#prop_additionalType_CreateAction",

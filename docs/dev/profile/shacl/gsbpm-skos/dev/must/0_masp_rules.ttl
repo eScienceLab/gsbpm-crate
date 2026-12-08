@@ -13,13 +13,6 @@
         sh:description """MAY: The GSBPM phase, sub-process or overarching activity, or other types.""" ;
         sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ) ;
         sh:message """Action: additionalType (MASP rule #prop_additionalType_Action)""" ;
-    ] ;
-    sh:property [
-        sh:path <http://schema.org/additionalType> ;
-        sh:name """Action: additionalType (Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/)""" ;
-        sh:qualifiedValueShape [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ;
-        sh:qualifiedMinCount 1 ;
-        sh:message """Action: additionalType must have 1 to any values matching #value_additionalType_Action (MASP rule #prop_additionalType_Action)""" ;
     ] .
 
 <urn:masp-shacl:gsbpm-skos:class_CreateAction> a sh:NodeShape ;
@@ -31,13 +24,6 @@
         sh:description """MAY: The GSBPM phase, sub-process or overarching activity, or other types.""" ;
         sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ) ;
         sh:message """Create action: additionalType (MASP rule #prop_additionalType_CreateAction)""" ;
-    ] ;
-    sh:property [
-        sh:path <http://schema.org/additionalType> ;
-        sh:name """Create action: additionalType (Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/)""" ;
-        sh:qualifiedValueShape [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ;
-        sh:qualifiedMinCount 1 ;
-        sh:message """Create action: additionalType must have 1 to any values matching #value_additionalType_CreateAction (MASP rule #prop_additionalType_CreateAction)""" ;
     ] .
 
 <urn:masp-shacl:gsbpm-skos:class_Root> a sh:NodeShape ;

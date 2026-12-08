@@ -4,27 +4,47 @@
     {
       "@id": "ro-crate-metadata.json",
       "@type": "CreativeWork",
-      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.3"},
-      "about": {"@id": "./"}
+      "about": {"@id": "./"},
+      "conformsTo": {"@id": "https://w3id.org/ro/crate/1.3"}
     },
     {
       "@id": "./",
       "@type": "Dataset",
-      "name": "Hello world",
-      "description": "The smallest RO-Crate that follows this profile.",
-      "datePublished": "2026-12-03",
-      "license": {"@id": "http://spdx.org/licenses/CC0-1.0"},
-      "conformsTo": {"@id": "https://w3id.org/gsbpm-skos/dev"}
-    },
-    {
-      "@id": "http://spdx.org/licenses/CC0-1.0",
-      "@type": "CreativeWork",
-      "name": "Creative Commons Zero v1.0 Universal"
+      "name": "Example: identifying data needs",
+      "description": "Minimal example of a crate that uses the GSBPM 5.2 vocabulary: one action typed as GSBPM sub-process 1.1 Identify needs.",
+      "datePublished": "2026-12-08",
+      "license": {"@id": "https://creativecommons.org/licenses/by/4.0/"},
+      "conformsTo": {"@id": "https://w3id.org/gsbpm-skos/dev"},
+      "mentions": {"@id": "#identify-needs"}
     },
     {
       "@id": "https://w3id.org/gsbpm-skos/dev",
       "@type": ["CreativeWork", "Profile"],
-      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2, development version"
+      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2, development version",
+      "version": "dev"
+    },
+    {
+      "@id": "#identify-needs",
+      "@type": "CreateAction",
+      "name": "Identify needs for regional climate indicators",
+      "additionalType": {"@id": "https://w3id.org/gsbpm-skos/1.1"}
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/1.1",
+      "@type": "DefinedTerm",
+      "name": "Identify needs",
+      "termCode": "1.1",
+      "inDefinedTermSet": {"@id": "https://w3id.org/gsbpm-skos/"}
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/",
+      "@type": "DefinedTermSet",
+      "name": "GSBPM 5.2 vocabulary (annotated)"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY 4.0"
     }
   ]
 }

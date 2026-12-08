@@ -291,7 +291,9 @@ def masp_rules(folder, base, profile_iri):
             ranges, values = parse_value(prop["value"], entity, entities, prefixes, terms, profile_iri)
             for n, value in enumerate(values, 1):
                 value_id = f"#value_{name}_{key}" + (f"_{n}" if len(values) > 1 else "")
-                rules.append({"@id": value_id, "@type": "PropertyValue", **value, "sh:minCount": 1})
+                # only a MUST property needs a value that matches; for SHOULD and MAY the value is a suggestion
+                rules.append({"@id": value_id, "@type": "PropertyValue", **value,
+                              **({"sh:minCount": 1} if prop["level"] == "MUST" else {})})
                 ranges.append({"@id": value_id})
             comment = prop["description"]
             if prop["level"] != "MUST":
