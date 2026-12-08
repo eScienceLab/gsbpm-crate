@@ -219,7 +219,7 @@ def parse_entity(path):
     return entity
 
 
-TERMS_LIST = "#terms"
+TERMS_SET = "#terms"  # placeholder for the term set, <base>terms, until masp_rules knows the base
 
 
 def parse_value(text, entity, entities, prefixes, terms, profile_iri):
@@ -229,8 +229,8 @@ def parse_value(text, entity, entities, prefixes, terms, profile_iri):
         link = re.fullmatch(r"\[[^\]]*\]\(([^)#]+\.md)\)", part)
         literal = plain(part)
         if literal.lower() == "one of the terms":
-            # the ItemList of all the terms on the terms page, which editors offer as choices
-            ranges.append({"@id": TERMS_LIST})
+            # the DefinedTermSet of the terms page, as LDAC does: editors offer its terms as choices
+            ranges.append({"@id": TERMS_SET})
         elif link:
             target = Path(link.group(1)).name
             if target not in entities:
@@ -320,13 +320,14 @@ def masp_rules(folder, base, profile_iri):
             if prop["max"] is not None:
                 rule["sh:maxCount"] = prop["max"]
             rules.append(rule)
-    if any(TERMS_LIST in json.dumps(r) for r in rules):
-        own = parse_terms_page(TERMS_PAGE)[3] if TERMS_PAGE.exists() else []
-        if not own:
-            raise EntityError(f"{folder.name}/entities: 'one of the terms' needs terms on docs/terms/index.md")
-        rules.append({"@id": TERMS_LIST, "@type": "ItemList", "name": f"{term_set_name()}",
-                      "description": "The terms of the profile's term set, in the order of the terms page.",
-                      "itemListElement": [{"@id": f"{base}terms#{plain(row['term'])}"} for row in own]})
+    for rule in rules:
+        if {"@id": TERMS_SET} in as_list(rule.get("rangeIncludes")):
+            if not (TERMS_PAGE.exists() and parse_terms_page(TERMS_PAGE)[3]):
+                raise EntityError(f"{folder.name}/entities: 'one of the terms' needs terms on docs/terms/index.md")
+            rule["rangeIncludes"] = [{"@id": base + "terms"} if r == {"@id": TERMS_SET} else r
+                                     for r in as_list(rule["rangeIncludes"])]
+            if len(rule["rangeIncludes"]) == 1:
+                rule["rangeIncludes"] = rule["rangeIncludes"][0]
     if not any(s["root"] for s in entities.values()):
         warnings.append(f"{folder.name}/entities: no entity page has root: true, so the profile "
                         "says nothing about the root data entity")
@@ -351,7 +352,11 @@ def profile_crate(folder, version, base, token):
     # the profile's own terms that the rules use, described as in the terms crate (DefinedTerm only:
     # MASP would read an rdfs:Class or rdf:Property as a rule)
     own = terms_in(terms_crate(base)["@graph"], base) if TERMS_PAGE.exists() else {}
-    used = sorted({i for i in re.findall(r'"(' + re.escape(base + "terms#") + r'[^"]+)"', json.dumps(rules))})
+    # a rule whose range is the term set ('one of the terms') uses all its terms, in the page's order;
+    # they and the set are then part of the MASP rules, as LDAC lists its vocabularies
+    all_terms = any({"@id": base + "terms"} in as_list(r.get("rangeIncludes")) for r in rules)
+    used = list(own) if all_terms else sorted(
+        {i for i in re.findall(r'"(' + re.escape(base + "terms#") + r'[^"]+)"', json.dumps(rules))})
     for i in used:
         if i not in own:
             raise EntityError(f"{folder.name}/entities: {i} is not on the terms page")
@@ -390,7 +395,8 @@ def profile_crate(folder, version, base, token):
         {"@id": "#hasGuidance", "@type": "ResourceDescriptor", "name": "Rules documentation",
          "hasRole": {"@id": PROF_ROLE + "guidance"}, "hasArtifact": {"@id": iri + "/profile/rules/"}},
         {"@id": "#hasSpecializedSchema", "@type": "ResourceDescriptor", "name": "Specialized Schema Terms",
-         "hasRole": {"@id": PROF_ROLE + "schema"}, "hasPart": [{"@id": r["@id"]} for r in rules]},
+         "hasRole": {"@id": PROF_ROLE + "schema"}, "hasPart": [{"@id": r["@id"]} for r in rules]
+         + ([{"@id": base + "terms"}] + [{"@id": i} for i in used] if all_terms else [])},
         {"@id": "#hasValidation", "@type": "ResourceDescriptor", "name": "SHACL shapes",
          "hasRole": {"@id": PROF_ROLE + "validation"}, "hasArtifact": {"@id": shacl}},
         {"@id": "#hasVocabulary", "@type": "ResourceDescriptor", "name": "The profile's own terms",

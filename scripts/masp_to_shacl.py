@@ -277,6 +277,10 @@ def main(argv):
                 elif "ItemList" in rtypes:
                     members = [ctx.expand(e, vocab=False) or e for e in ids(target.get("itemListElement"))]
                     options.append("[ sh:in ( " + " ".join(iri(e) for e in members) + " ) ]")
+                elif "DefinedTermSet" in rtypes:
+                    # a vocabulary as allowed values (as in LDAC): one of the set's terms
+                    members = [ctx.expand(e, vocab=False) or e for e in ids(target.get("hasDefinedTerm"))]
+                    options.append("[ sh:in ( " + " ".join(iri(e) for e in members) + " ) ]")
                 elif range_kind(r, ctx):
                     options.append(range_kind(r, ctx))
                 elif ctx.expand(r):
