@@ -1,0 +1,8 @@
+site/
+node_modules/
+.conda_env/
+.venv/
+__pycache__/
+
+# Windows download markers (may contain access tokens)
+*:Zone.Identifier

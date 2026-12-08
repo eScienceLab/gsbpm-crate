@@ -1,0 +1,229 @@
+{
+  "@graph": [
+    {
+      "@id": "https://w3id.org/gsbpm-skos/dev",
+      "keywords": [
+        "RO-Crate profile",
+        "GSBPM",
+        "SKOS",
+        "business process",
+        "official statistics",
+        "provenance",
+        "CLIMATE-ADAPT4EOSC"
+      ],
+      "isBasedOn": [
+        {
+          "@id": "https://unece.org/statistics/gsbpm-v5.2"
+        },
+        {
+          "@id": "https://github.com/UNECE/GSBPM-5.2"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        },
+        {
+          "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).pdf"
+        },
+        {
+          "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).docx"
+        }
+      ],
+      "hasResource": [
+        {
+          "@id": "#hasGSBPMVocabulary"
+        }
+      ]
+    },
+    {
+      "@id": "#hasGSBPMVocabulary",
+      "@type": "ResourceDescriptor",
+      "name": "GSBPM 5.2 vocabulary",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/gsbpm-skos/"
+      }
+    },
+    {
+      "@id": "sources/GSBPM%20annotation.docx.md",
+      "@type": "File",
+      "name": "GSBPM 5.2 Annotations - Draft for review",
+      "description": "Table of the GSBPM v5.2 phases and sub-processes with their official descriptions, annotated versions for use outside the statistical community (intended as skos:editorialNote), and reviewer comments. Prepared in the CLIMATE-ADAPT4EOSC project; exported to Markdown from a Google Docs document. Source for the SKOS vocabulary.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "90603",
+      "author": [
+        {
+          "@id": "https://orcid.org/0009-0009-8218-1928"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-1067-7659"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "creativeWorkStatus": "Draft"
+    },
+    {
+      "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).pdf",
+      "@type": "File",
+      "name": "Generic Statistical Business Process Model GSBPM (Version 5.2, May 2025), PDF",
+      "description": "GSBPM v5.2 as endorsed by the Conference of European Statisticians (CES).",
+      "encodingFormat": [
+        "application/pdf",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/276"
+        }
+      ],
+      "contentSize": "675964",
+      "sha256": "064e44fba65317490bd35940d944c8a5c6d54384aee43c8cc54923e3d72f8b86",
+      "contentUrl": "https://unece.org/sites/default/files/2025-07/GSBPM%20v5.2%20%28CES%20endorsed%29.pdf",
+      "encodesCreativeWork": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).docx",
+      "@type": "File",
+      "name": "Generic Statistical Business Process Model GSBPM (Version 5.2, May 2025), Word",
+      "description": "Word version of the same document.",
+      "encodingFormat": [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/412"
+        }
+      ],
+      "contentSize": "423117",
+      "sha256": "6fbe5870ff96a426eda1c072d8adc9c7794b23e221082ef31aa9e2a66dda27cd",
+      "encodesCreativeWork": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/",
+      "@type": "DefinedTermSet",
+      "name": "GSBPM 5.2 vocabulary (annotated)",
+      "description": "The phases, sub-processes and overarching activities of GSBPM v5.2 as terms, with the official descriptions and cross-domain annotations (skos:editorialNote). Terms are to be generated from the annotation document and published as SKOS.",
+      "version": "5.2",
+      "isBasedOn": [
+        {
+          "@id": "https://unece.org/statistics/gsbpm-v5.2"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        }
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "https://unece.org/statistics/gsbpm-v5.2",
+      "@type": "TechArticle",
+      "name": "Generic Statistical Business Process Model (GSBPM) v5.2",
+      "description": "The official international standard for GSBPM v5.2 describing the phases and sub-processes of official statistics production.",
+      "version": "5.2",
+      "datePublished": "2025-05",
+      "publisher": {
+        "@id": "https://unece.org/statistics/modernstats"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://unece.github.io/GSBPM-5.2/"
+      },
+      "url": "https://unece.org/statistics/gsbpm-v5.2",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "https://unece.github.io/GSBPM-5.2/",
+      "@type": "WebPage",
+      "name": "GSBPM version 5.2 (HTML version)"
+    },
+    {
+      "@id": "https://github.com/UNECE/GSBPM-5.2",
+      "@type": "CreativeWork",
+      "name": "UNECE/GSBPM-5.2 GitHub repository",
+      "description": "Source of the HTML version of GSBPM v5.2; also used for feedback on GSBPM v5.2.",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "publisher": {
+        "@id": "https://ror.org/038dn8481"
+      }
+    },
+    {
+      "@id": "https://unece.org/statistics/modernstats",
+      "@type": "Organization",
+      "name": "UNECE High-Level Group for the Modernisation of Official Statistics (HLG-MOS)",
+      "url": "https://unece.org/statistics/modernstats",
+      "parentOrganization": {
+        "@id": "https://ror.org/038dn8481"
+      }
+    },
+    {
+      "@id": "https://ror.org/038dn8481",
+      "@type": "Organization",
+      "name": "United Nations Economic Commission for Europe (UNECE)",
+      "url": "https://unece.org/",
+      "sameAs": "https://en.wikipedia.org/wiki/United_Nations_Economic_Commission_for_Europe"
+    },
+    {
+      "@id": "https://orcid.org/0009-0009-8218-1928",
+      "@type": "Person",
+      "name": "Hilde Orten",
+      "affiliation": {
+        "@id": "https://ror.org/03zee5r16"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0003-1067-7659",
+      "@type": "Person",
+      "name": "Arofan Gregory",
+      "affiliation": {
+        "@id": "https://ror.org/02cy4j108"
+      }
+    },
+    {
+      "@id": "https://ror.org/03zee5r16",
+      "@type": "Organization",
+      "name": "Sikt – Norwegian Agency for Shared Services in Education and Research"
+    },
+    {
+      "@id": "https://ror.org/02cy4j108",
+      "@type": "Organization",
+      "name": "CODATA, Committee on Data of the International Science Council"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY 4.0",
+      "description": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/276",
+      "@type": "WebSite",
+      "name": "Acrobat PDF 1.7 - Portable Document Format"
+    },
+    {
+      "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/412",
+      "@type": "WebSite",
+      "name": "Microsoft Word for Windows 2007 onwards"
+    }
+  ]
+}

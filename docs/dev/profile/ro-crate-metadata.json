@@ -1,0 +1,694 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.3/context",
+    {
+      "@vocab": "http://schema.org/",
+      "sh": "http://www.w3.org/ns/shacl#",
+      "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "dct": "http://purl.org/dc/terms/",
+      "skos": "http://www.w3.org/2004/02/skos/core#"
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "https://w3id.org/gsbpm-skos/dev"
+      }
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/dev",
+      "@type": [
+        "Dataset",
+        "Profile"
+      ],
+      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2",
+      "description": "An RO-Crate profile for crates that describe the activities of organisations that collect, manage or distribute data with the phases and sub-processes of the UNECE Generic Statistical Business Process Model (GSBPM) v5.2.",
+      "version": "dev",
+      "datePublished": "2026-12-08",
+      "license": {
+        "@id": "http://spdx.org/licenses/CC-BY-4.0"
+      },
+      "isProfileOf": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "conformsTo": {
+        "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile"
+      },
+      "hasPart": [
+        {
+          "@id": "shacl/gsbpm-skos/dev/"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        },
+        {
+          "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).pdf"
+        },
+        {
+          "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).docx"
+        }
+      ],
+      "hasResource": [
+        {
+          "@id": "#hasSpecification"
+        },
+        {
+          "@id": "#hasGuidance"
+        },
+        {
+          "@id": "#hasSpecializedSchema"
+        },
+        {
+          "@id": "#hasValidation"
+        },
+        {
+          "@id": "#hasVocabulary"
+        },
+        {
+          "@id": "#hasConformanceIndicators"
+        },
+        {
+          "@id": "#hasGSBPMVocabulary"
+        }
+      ],
+      "author": [
+        {
+          "@id": "https://orcid.org/TODO"
+        }
+      ],
+      "keywords": [
+        "RO-Crate profile",
+        "GSBPM",
+        "SKOS",
+        "business process",
+        "official statistics",
+        "provenance",
+        "CLIMATE-ADAPT4EOSC"
+      ],
+      "isBasedOn": [
+        {
+          "@id": "https://unece.org/statistics/gsbpm-v5.2"
+        },
+        {
+          "@id": "https://github.com/UNECE/GSBPM-5.2"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        }
+      ]
+    },
+    {
+      "@id": "https://w3id.org/ro/crate/1.3",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate 1.3",
+      "version": "1.3"
+    },
+    {
+      "@id": "https://language-research-technology.github.io/ro-crate-masp/profiles/ro-crate-masp/profile-crate/#profile",
+      "@type": [
+        "CreativeWork",
+        "Profile"
+      ],
+      "name": "RO-Crate MASP Profile"
+    },
+    {
+      "@id": "http://spdx.org/licenses/CC-BY-4.0",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "@id": "https://orcid.org/TODO",
+      "@type": "Person",
+      "name": "TODO: name"
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/dev/",
+      "@type": "CreativeWork",
+      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2, specification",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/dev/profile/rules/",
+      "@type": "CreativeWork",
+      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2, rules",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "shacl/gsbpm-skos/dev/",
+      "@type": "Dataset",
+      "name": "SHACL shapes for rocrate-validator",
+      "description": "Generated from the MASP rules; use with rocrate-validator -p gsbpm-skos."
+    },
+    {
+      "@id": "#hasSpecification",
+      "@type": "ResourceDescriptor",
+      "name": "Specification",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/specification"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/gsbpm-skos/dev/"
+      }
+    },
+    {
+      "@id": "#hasGuidance",
+      "@type": "ResourceDescriptor",
+      "name": "Rules documentation",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/guidance"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/gsbpm-skos/dev/profile/rules/"
+      }
+    },
+    {
+      "@id": "#hasSpecializedSchema",
+      "@type": "ResourceDescriptor",
+      "name": "Specialized Schema Terms",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/schema"
+      },
+      "hasPart": [
+        {
+          "@id": "#class_Action"
+        },
+        {
+          "@id": "#value_additionalType_Action"
+        },
+        {
+          "@id": "#prop_additionalType_Action"
+        },
+        {
+          "@id": "#class_CreateAction"
+        },
+        {
+          "@id": "#value_additionalType_CreateAction"
+        },
+        {
+          "@id": "#prop_additionalType_CreateAction"
+        },
+        {
+          "@id": "#class_Root"
+        },
+        {
+          "@id": "#class_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_id_MetadataDescriptor"
+        },
+        {
+          "@id": "#value_metadata_id"
+        },
+        {
+          "@id": "#prop_about_MetadataDescriptor"
+        },
+        {
+          "@id": "#prop_name_Root"
+        },
+        {
+          "@id": "#prop_description_Root"
+        },
+        {
+          "@id": "#prop_datePublished_Root"
+        },
+        {
+          "@id": "#prop_license_Root"
+        },
+        {
+          "@id": "#value_conformsTo_Root"
+        },
+        {
+          "@id": "#prop_conformsTo_Root"
+        }
+      ]
+    },
+    {
+      "@id": "#hasValidation",
+      "@type": "ResourceDescriptor",
+      "name": "SHACL shapes",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/validation"
+      },
+      "hasArtifact": {
+        "@id": "shacl/gsbpm-skos/dev/"
+      }
+    },
+    {
+      "@id": "#hasVocabulary",
+      "@type": "ResourceDescriptor",
+      "name": "The profile's own terms",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/terms",
+      "@type": "DefinedTermSet",
+      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2 terms",
+      "description": "The terms this profile defines, the same in every version. The terms its rules use are described here; all of them are on the terms page.",
+      "url": "https://w3id.org/gsbpm-skos/terms/",
+      "hasDefinedTerm": []
+    },
+    {
+      "@id": "#hasConformanceIndicators",
+      "@type": "ResourceDescriptor",
+      "hasRole": {
+        "@id": "https://w3id.org/ro/conformance-indicators"
+      },
+      "hasArtifact": {
+        "@id": "#indicators"
+      }
+    },
+    {
+      "@id": "#indicators",
+      "@type": "ItemList",
+      "name": "Supported conformsTo identifiers",
+      "itemListElement": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/dev"
+        }
+      ]
+    },
+    {
+      "@id": "#class_Action",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Action",
+      "name": "Action",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Action"
+      },
+      "rdfs:comment": "Any activity described in the crate, for example one that is planned, or did not create data."
+    },
+    {
+      "@id": "#value_additionalType_Action",
+      "@type": "PropertyValue",
+      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_additionalType_Action",
+      "@type": "rdf:Property",
+      "rdfs:label": "additionalType",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/additionalType"
+      },
+      "rdfs:comment": "MAY: The GSBPM phase, sub-process or overarching activity, or other types.",
+      "domainIncludes": {
+        "@id": "#class_Action"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/URL"
+        },
+        {
+          "@id": "#value_additionalType_Action"
+        }
+      ]
+    },
+    {
+      "@id": "#class_CreateAction",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreateAction",
+      "name": "Create action",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreateAction"
+      },
+      "rdfs:comment": "An activity that created data entities in the crate, for example as recorded in a Process Run Crate."
+    },
+    {
+      "@id": "#value_additionalType_CreateAction",
+      "@type": "PropertyValue",
+      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_additionalType_CreateAction",
+      "@type": "rdf:Property",
+      "rdfs:label": "additionalType",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/additionalType"
+      },
+      "rdfs:comment": "MAY: The GSBPM phase, sub-process or overarching activity, or other types.",
+      "domainIncludes": {
+        "@id": "#class_CreateAction"
+      },
+      "rangeIncludes": [
+        {
+          "@id": "http://schema.org/URL"
+        },
+        {
+          "@id": "#value_additionalType_CreateAction"
+        }
+      ]
+    },
+    {
+      "@id": "#class_Root",
+      "@type": "rdfs:Class",
+      "rdfs:label": "Dataset",
+      "name": "Root data entity",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/Dataset"
+      },
+      "rdfs:comment": "The root data entity of an RO-Crate that uses GSBPM 5.2 terms: the dataset the crate describes.",
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#class_MetadataDescriptor",
+      "@type": "rdfs:Class",
+      "rdfs:label": "CreativeWork",
+      "name": "RO-Crate Metadata Descriptor",
+      "rdfs:comment": "The metadata descriptor, which identifies the root data entity.",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/CreativeWork"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_id_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "@id",
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#value_metadata_id"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#value_metadata_id",
+      "@type": "PropertyValue",
+      "name": "Metadata descriptor identifier",
+      "value": "ro-crate-metadata.json",
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_about_MetadataDescriptor",
+      "@type": "rdf:Property",
+      "rdfs:label": "about",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/about"
+      },
+      "domainIncludes": {
+        "@id": "#class_MetadataDescriptor"
+      },
+      "rangeIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_name_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "name",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/name"
+      },
+      "rdfs:comment": "A short name for the dataset.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_description_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "description",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/description"
+      },
+      "rdfs:comment": "What the dataset is, for someone who finds it.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Text"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_datePublished_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "datePublished",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/datePublished"
+      },
+      "rdfs:comment": "When the crate was published.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "http://schema.org/Date"
+      },
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "@id": "#prop_license_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "license",
+      "prov:specializationOf": {
+        "@id": "http://schema.org/license"
+      },
+      "rdfs:comment": "The licence of the dataset, as a URL or an entity.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#value_conformsTo_Root",
+      "@type": "PropertyValue",
+      "name": "This profile's IRI",
+      "value": {
+        "@id": "https://w3id.org/gsbpm-skos/dev"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#prop_conformsTo_Root",
+      "@type": "rdf:Property",
+      "rdfs:label": "conformsTo",
+      "prov:specializationOf": {
+        "@id": "http://purl.org/dc/terms/conformsTo"
+      },
+      "rdfs:comment": "This profile's IRI, among any others.",
+      "domainIncludes": {
+        "@id": "#class_Root"
+      },
+      "rangeIncludes": {
+        "@id": "#value_conformsTo_Root"
+      },
+      "sh:minCount": 1
+    },
+    {
+      "@id": "#hasGSBPMVocabulary",
+      "@type": "ResourceDescriptor",
+      "name": "GSBPM 5.2 vocabulary",
+      "hasRole": {
+        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
+      },
+      "hasArtifact": {
+        "@id": "https://w3id.org/gsbpm-skos/"
+      }
+    },
+    {
+      "@id": "sources/GSBPM%20annotation.docx.md",
+      "@type": "File",
+      "name": "GSBPM 5.2 Annotations - Draft for review",
+      "description": "Table of the GSBPM v5.2 phases and sub-processes with their official descriptions, annotated versions for use outside the statistical community (intended as skos:editorialNote), and reviewer comments. Prepared in the CLIMATE-ADAPT4EOSC project; exported to Markdown from a Google Docs document. Source for the SKOS vocabulary.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "90603",
+      "author": [
+        {
+          "@id": "https://orcid.org/0009-0009-8218-1928"
+        },
+        {
+          "@id": "https://orcid.org/0000-0003-1067-7659"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "creativeWorkStatus": "Draft"
+    },
+    {
+      "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).pdf",
+      "@type": "File",
+      "name": "Generic Statistical Business Process Model GSBPM (Version 5.2, May 2025), PDF",
+      "description": "GSBPM v5.2 as endorsed by the Conference of European Statisticians (CES).",
+      "encodingFormat": [
+        "application/pdf",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/276"
+        }
+      ],
+      "contentSize": "675964",
+      "sha256": "064e44fba65317490bd35940d944c8a5c6d54384aee43c8cc54923e3d72f8b86",
+      "contentUrl": "https://unece.org/sites/default/files/2025-07/GSBPM%20v5.2%20%28CES%20endorsed%29.pdf",
+      "encodesCreativeWork": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).docx",
+      "@type": "File",
+      "name": "Generic Statistical Business Process Model GSBPM (Version 5.2, May 2025), Word",
+      "description": "Word version of the same document.",
+      "encodingFormat": [
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        {
+          "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/412"
+        }
+      ],
+      "contentSize": "423117",
+      "sha256": "6fbe5870ff96a426eda1c072d8adc9c7794b23e221082ef31aa9e2a66dda27cd",
+      "encodesCreativeWork": {
+        "@id": "https://unece.org/statistics/gsbpm-v5.2"
+      },
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/",
+      "@type": "DefinedTermSet",
+      "name": "GSBPM 5.2 vocabulary (annotated)",
+      "description": "The phases, sub-processes and overarching activities of GSBPM v5.2 as terms, with the official descriptions and cross-domain annotations (skos:editorialNote). Terms are to be generated from the annotation document and published as SKOS.",
+      "version": "5.2",
+      "isBasedOn": [
+        {
+          "@id": "https://unece.org/statistics/gsbpm-v5.2"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        }
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "https://unece.org/statistics/gsbpm-v5.2",
+      "@type": "TechArticle",
+      "name": "Generic Statistical Business Process Model (GSBPM) v5.2",
+      "description": "The official international standard for GSBPM v5.2 describing the phases and sub-processes of official statistics production.",
+      "version": "5.2",
+      "datePublished": "2025-05",
+      "publisher": {
+        "@id": "https://unece.org/statistics/modernstats"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://unece.github.io/GSBPM-5.2/"
+      },
+      "url": "https://unece.org/statistics/gsbpm-v5.2",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
+    },
+    {
+      "@id": "https://unece.github.io/GSBPM-5.2/",
+      "@type": "WebPage",
+      "name": "GSBPM version 5.2 (HTML version)"
+    },
+    {
+      "@id": "https://github.com/UNECE/GSBPM-5.2",
+      "@type": "CreativeWork",
+      "name": "UNECE/GSBPM-5.2 GitHub repository",
+      "description": "Source of the HTML version of GSBPM v5.2; also used for feedback on GSBPM v5.2.",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "publisher": {
+        "@id": "https://ror.org/038dn8481"
+      }
+    },
+    {
+      "@id": "https://unece.org/statistics/modernstats",
+      "@type": "Organization",
+      "name": "UNECE High-Level Group for the Modernisation of Official Statistics (HLG-MOS)",
+      "url": "https://unece.org/statistics/modernstats",
+      "parentOrganization": {
+        "@id": "https://ror.org/038dn8481"
+      }
+    },
+    {
+      "@id": "https://ror.org/038dn8481",
+      "@type": "Organization",
+      "name": "United Nations Economic Commission for Europe (UNECE)",
+      "url": "https://unece.org/",
+      "sameAs": "https://en.wikipedia.org/wiki/United_Nations_Economic_Commission_for_Europe"
+    },
+    {
+      "@id": "https://orcid.org/0009-0009-8218-1928",
+      "@type": "Person",
+      "name": "Hilde Orten",
+      "affiliation": {
+        "@id": "https://ror.org/03zee5r16"
+      }
+    },
+    {
+      "@id": "https://orcid.org/0000-0003-1067-7659",
+      "@type": "Person",
+      "name": "Arofan Gregory",
+      "affiliation": {
+        "@id": "https://ror.org/02cy4j108"
+      }
+    },
+    {
+      "@id": "https://ror.org/03zee5r16",
+      "@type": "Organization",
+      "name": "Sikt – Norwegian Agency for Shared Services in Education and Research"
+    },
+    {
+      "@id": "https://ror.org/02cy4j108",
+      "@type": "Organization",
+      "name": "CODATA, Committee on Data of the International Science Council"
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "CC BY 4.0",
+      "description": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/276",
+      "@type": "WebSite",
+      "name": "Acrobat PDF 1.7 - Portable Document Format"
+    },
+    {
+      "@id": "https://www.nationalarchives.gov.uk/PRONOM/fmt/412",
+      "@type": "WebSite",
+      "name": "Microsoft Word for Windows 2007 onwards"
+    }
+  ]
+}
