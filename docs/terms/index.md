@@ -13,9 +13,16 @@ signposting:
   - {rel: cite-as, href: 'https://w3id.org/gsbpm-skos/terms'}
 ---
 
-# Generic Statistical Business Process Model (GSBPM) version 5.2 terms
+# Generic Statistical Business Process Model (GSBPM) 5.2 terms
 
-Terms defined by Generic Statistical Business Process Model (GSBPM) version 5.2. Their identifiers do not depend on the profile's version.
+The phases, sub-processes and overarching activities of the UNECE Generic Statistical Business Process Model (GSBPM) v5.2, with their official descriptions. Their identifiers do not depend on the profile's version.
+
+Each term is named after the phase, sub-process or activity in CamelCase,
+such as `IdentifyNeeds` for sub-process 1.1 *Identify needs*. GSBPM is
+© UNECE, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); please attribute
+it to the United Nations Economic Commission for Europe (UNECE), on behalf of
+the international statistical community.
 
 Each term's IRI is `https://w3id.org/gsbpm-skos/terms#<Name>`, the same
 in every version of the profile. A term never changes its meaning; a term
@@ -33,4 +40,11 @@ properties.
 | `OldNote`  | class    | An earlier name for a lab note.        |                       | deprecated in 0.2, replaced by `LabNote` |
 -->
 
-No terms are defined yet.
+The full list of terms, with the annotations for use outside the statistical
+community, is generated from the annotation table (work in progress).
+
+## Sub-processes
+
+| Term            | Kind  | Description | Mappings | Status |
+|-----------------|-------|-------------|----------|--------|
+| `IdentifyNeeds` | value | GSBPM sub-process 1.1, Identify needs: the initial investigation and identification of what statistics are needed and what is needed of the statistics. | | |

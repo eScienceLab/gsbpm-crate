@@ -27,19 +27,19 @@
       "@id": "#identify-needs",
       "@type": "CreateAction",
       "name": "Identify needs for regional climate indicators",
-      "additionalType": {"@id": "https://w3id.org/gsbpm-skos/1.1"}
+      "additionalType": {"@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds"}
     },
     {
-      "@id": "https://w3id.org/gsbpm-skos/1.1",
+      "@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds",
       "@type": "DefinedTerm",
       "name": "Identify needs",
       "termCode": "1.1",
-      "inDefinedTermSet": {"@id": "https://w3id.org/gsbpm-skos/"}
+      "inDefinedTermSet": {"@id": "https://w3id.org/gsbpm-skos/terms"}
     },
     {
-      "@id": "https://w3id.org/gsbpm-skos/",
+      "@id": "https://w3id.org/gsbpm-skos/terms",
       "@type": "DefinedTermSet",
-      "name": "GSBPM 5.2 vocabulary (annotated)"
+      "name": "Generic Statistical Business Process Model (GSBPM) 5.2 terms"
     },
     {
       "@id": "https://creativecommons.org/licenses/by/4.0/",

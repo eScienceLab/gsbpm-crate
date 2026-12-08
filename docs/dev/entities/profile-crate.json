@@ -32,23 +32,7 @@
         {
           "@id": "sources/GSBPM%20v5.2%20(CES%20endorsed).docx"
         }
-      ],
-      "hasResource": [
-        {
-          "@id": "#hasGSBPMVocabulary"
-        }
       ]
-    },
-    {
-      "@id": "#hasGSBPMVocabulary",
-      "@type": "ResourceDescriptor",
-      "name": "GSBPM 5.2 vocabulary",
-      "hasRole": {
-        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
-      },
-      "hasArtifact": {
-        "@id": "https://w3id.org/gsbpm-skos/"
-      }
     },
     {
       "@id": "sources/GSBPM%20annotation.docx.md",
@@ -114,10 +98,7 @@
       "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
     },
     {
-      "@id": "https://w3id.org/gsbpm-skos/",
-      "@type": "DefinedTermSet",
-      "name": "GSBPM 5.2 vocabulary (annotated)",
-      "description": "The phases, sub-processes and overarching activities of GSBPM v5.2 as terms, with the official descriptions and cross-domain annotations (skos:editorialNote). Terms are to be generated from the annotation document and published as SKOS.",
+      "@id": "https://w3id.org/gsbpm-skos/terms",
       "version": "5.2",
       "isBasedOn": [
         {

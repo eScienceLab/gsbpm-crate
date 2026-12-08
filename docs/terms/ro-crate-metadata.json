@@ -26,18 +26,34 @@
         "Dataset",
         "DefinedTermSet"
       ],
-      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2 terms",
-      "description": "Terms defined by Generic Statistical Business Process Model (GSBPM) version 5.2. Their identifiers do not depend on the profile's version.",
+      "name": "Generic Statistical Business Process Model (GSBPM) 5.2 terms",
+      "description": "The phases, sub-processes and overarching activities of the UNECE Generic Statistical Business Process Model (GSBPM) v5.2, with their official descriptions. Their identifiers do not depend on the profile's version.",
       "datePublished": "2026-12-08",
       "license": {
         "@id": "http://spdx.org/licenses/CC-BY-4.0"
       },
-      "hasDefinedTerm": []
+      "hasDefinedTerm": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds"
+        }
+      ]
     },
     {
       "@id": "http://spdx.org/licenses/CC-BY-4.0",
       "@type": "CreativeWork",
       "name": "Creative Commons Attribution 4.0 International"
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds",
+      "@type": [
+        "DefinedTerm"
+      ],
+      "name": "IdentifyNeeds",
+      "termCode": "IdentifyNeeds",
+      "description": "GSBPM sub-process 1.1, Identify needs: the initial investigation and identification of what statistics are needed and what is needed of the statistics.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
     }
   ]
 }

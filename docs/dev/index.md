@@ -31,8 +31,9 @@ collects, manages or distributes data, without changing the model itself:
 its descriptions are enriched with annotations (`skos:editorialNote`) for use
 outside the statistical community.
 
-This profile publishes GSBPM v5.2 as a vocabulary, the term set
-`https://w3id.org/gsbpm-skos/` (to be published as SKOS), and lets
+This profile publishes GSBPM v5.2 as a vocabulary, the
+[terms](../terms/index.md) `https://w3id.org/gsbpm-skos/terms#<Name>`
+(also to be published as SKOS), and lets
 [RO-Crate 1.3](https://w3id.org/ro/crate/1.3) crates refer to its phases and
 sub-processes. It does not prescribe how the terms are used: it says how a
 crate claims to use them, and suggests one place to put them, the

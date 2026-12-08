@@ -74,9 +74,6 @@
         },
         {
           "@id": "#hasConformanceIndicators"
-        },
-        {
-          "@id": "#hasGSBPMVocabulary"
         }
       ],
       "author": [
@@ -258,10 +255,22 @@
     {
       "@id": "https://w3id.org/gsbpm-skos/terms",
       "@type": "DefinedTermSet",
-      "name": "Generic Statistical Business Process Model (GSBPM) version 5.2 terms",
+      "name": "Generic Statistical Business Process Model (GSBPM) 5.2 terms",
       "description": "The terms this profile defines, the same in every version. The terms its rules use are described here; all of them are on the terms page.",
       "url": "https://w3id.org/gsbpm-skos/terms/",
-      "hasDefinedTerm": []
+      "hasDefinedTerm": [],
+      "version": "5.2",
+      "isBasedOn": [
+        {
+          "@id": "https://unece.org/statistics/gsbpm-v5.2"
+        },
+        {
+          "@id": "sources/GSBPM%20annotation.docx.md"
+        }
+      ],
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
     },
     {
       "@id": "#hasConformanceIndicators",
@@ -296,8 +305,8 @@
     {
       "@id": "#value_additionalType_Action",
       "@type": "PropertyValue",
-      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/"
+      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+/",
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+/"
     },
     {
       "@id": "#prop_additionalType_Action",
@@ -332,8 +341,8 @@
     {
       "@id": "#value_additionalType_CreateAction",
       "@type": "PropertyValue",
-      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/",
-      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+/"
+      "name": "Pattern /^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+/",
+      "value": "/^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+/"
     },
     {
       "@id": "#prop_additionalType_CreateAction",
@@ -503,17 +512,6 @@
       "sh:minCount": 1
     },
     {
-      "@id": "#hasGSBPMVocabulary",
-      "@type": "ResourceDescriptor",
-      "name": "GSBPM 5.2 vocabulary",
-      "hasRole": {
-        "@id": "http://www.w3.org/ns/dx/prof/role/vocabulary"
-      },
-      "hasArtifact": {
-        "@id": "https://w3id.org/gsbpm-skos/"
-      }
-    },
-    {
       "@id": "sources/GSBPM%20annotation.docx.md",
       "@type": "File",
       "name": "GSBPM 5.2 Annotations - Draft for review",
@@ -575,24 +573,6 @@
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       },
       "creditText": "United Nations Economic Commission for Europe (UNECE), on behalf of the international statistical community"
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/",
-      "@type": "DefinedTermSet",
-      "name": "GSBPM 5.2 vocabulary (annotated)",
-      "description": "The phases, sub-processes and overarching activities of GSBPM v5.2 as terms, with the official descriptions and cross-domain annotations (skos:editorialNote). Terms are to be generated from the annotation document and published as SKOS.",
-      "version": "5.2",
-      "isBasedOn": [
-        {
-          "@id": "https://unece.org/statistics/gsbpm-v5.2"
-        },
-        {
-          "@id": "sources/GSBPM%20annotation.docx.md"
-        }
-      ],
-      "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
-      }
     },
     {
       "@id": "https://unece.org/statistics/gsbpm-v5.2",

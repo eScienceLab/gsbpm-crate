@@ -11,7 +11,7 @@
         sh:path <http://schema.org/additionalType> ;
         sh:name """Action: additionalType""" ;
         sh:description """MAY: The GSBPM phase, sub-process or overarching activity, or other types.""" ;
-        sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ) ;
+        sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+""" ] ) ;
         sh:message """Action: additionalType (MASP rule #prop_additionalType_Action)""" ;
     ] .
 
@@ -22,7 +22,7 @@
         sh:path <http://schema.org/additionalType> ;
         sh:name """Create action: additionalType""" ;
         sh:description """MAY: The GSBPM phase, sub-process or overarching activity, or other types.""" ;
-        sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/.+""" ] ) ;
+        sh:or ( [ sh:nodeKind sh:IRIOrLiteral ] [ sh:pattern """^https:\\/\\/w3id\\.org\\/gsbpm-skos\\/terms#.+""" ] ) ;
         sh:message """Create action: additionalType (MASP rule #prop_additionalType_CreateAction)""" ;
     ] .
 
