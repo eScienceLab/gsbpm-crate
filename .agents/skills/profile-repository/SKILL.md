@@ -93,6 +93,9 @@ Level, Count, Value, Description:
   - a Markdown link to another entity page, `[Person](Person.md)`: the value
     must be a reference to such an entity;
   - `this profile`: the profile's own IRI (for `conformsTo` on the root);
+  - `one of the terms`: a term of `docs/terms/index.md`, as the `ItemList`
+    `#terms` listing all of them (editors offer them as choices; the terms
+    are described in the Profile Crate as `DefinedTerm`s);
   - `any IRI`; an `<IRI>` (that exact reference); a `"literal"`; a
     `/regex/flags` pattern;
   - empty: any value (use it for references to entities the profile does not
