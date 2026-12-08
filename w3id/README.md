@@ -1,8 +1,8 @@
 # gsbpm-skos
 
 Generic Statistical Business Process Model (GSBPM) version 5.2, an RO-Crate profile, published at
-<https://OWNER.github.io/REPOSITORY/> from
-<https://github.com/OWNER/REPOSITORY>.
+<https://esciencelab.github.io/gsbpm-crate/> from
+<https://github.com/eScienceLab/gsbpm-crate>.
 
 This w3id namespace redirects to the profile's GitHub Pages site:
 `https://w3id.org/gsbpm-skos/` to its landing page,

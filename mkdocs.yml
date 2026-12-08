@@ -1,6 +1,6 @@
 site_name: "Generic Statistical Business Process Model (GSBPM) version 5.2"
 site_description: "An RO-Crate profile for crates that describe the activities of organisations that collect, manage or distribute data with the phases and sub-processes of the UNECE Generic Statistical Business Process Model (GSBPM) v5.2."
-# repo_url: TODO
+repo_url: https://github.com/eScienceLab/gsbpm-crate
 theme:
   name: readthedocs
   custom_dir: overrides
