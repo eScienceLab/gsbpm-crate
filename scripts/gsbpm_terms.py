@@ -173,12 +173,13 @@ def main():
     for notation, (label, _) in notes.items():
         print(f"warning: {notation} {label} of the annotation table is not in GSBPM 5.2", file=sys.stderr)
     phases = [c for c in concepts if c["kind"] == "phase"]
-    out = [START, "", "## Phases", "",
-           "The eight phases of the statistical business process, level 1 of the GSBPM.", "",
-           *table(phases, by_label)]
+    # one table per phase, the phase first and then its sub-processes; the site shows each
+    # term as a heading with paragraphs (hooks/terms.py), nested by Broader
+    out = [START, "", "## Phases and sub-processes", "",
+           "The eight phases of the statistical business process (level 1 of the GSBPM), "
+           "each with its sub-processes (level 2)."]
     for p in phases:
-        out += ["", f"## Sub-processes of {p['notation']} {p['label']}", "",
-                *table([c for c in concepts if c["broader"] == p["label"]], by_label)]
+        out += ["", *table([p] + [c for c in concepts if c["broader"] == p["label"]], by_label)]
     out += ["", "## Overarching activities", "",
             "Activities that apply throughout the phases, and across statistical business processes.", "",
             *table([c for c in concepts if c["kind"] == "overarching activity"], by_label), "", END]

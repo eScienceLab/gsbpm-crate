@@ -179,7 +179,10 @@ term's `name`), *Notation* (`skos:notation`), *Broader* (the term names of
 its broader concepts, `skos:broader`; `skos:narrower` and the top concepts
 follow) and *Editorial note* (`skos:editorialNote`). The Description is also
 the `skos:definition`. `generate` then also writes `docs/terms/terms.ttl`,
-the concept scheme in Turtle. Front matter `sources: [{id: <IRI>, name: ...}]`
+the concept scheme in Turtle. On the site, such a table is shown as text
+rather than a table (`hooks/terms.py`): a heading per term, nested by
+Broader, with its IRI, broader and narrower terms, the description and the
+editorial note. Front matter `sources: [{id: <IRI>, name: ...}]`
 lists what the terms are based on (`isBasedOn`, `dct:source`).
 
 In this profile, the tables of GSBPM terms are written by

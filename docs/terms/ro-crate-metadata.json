@@ -38,27 +38,6 @@
           "@id": "https://w3id.org/gsbpm-skos/terms#SpecifyNeeds"
         },
         {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Design"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Build"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Collect"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Process"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Analyse"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#Evaluate"
-        },
-        {
           "@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds"
         },
         {
@@ -77,6 +56,9 @@
           "@id": "https://w3id.org/gsbpm-skos/terms#PrepareAndSubmitBusinessCase"
         },
         {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Design"
+        },
+        {
           "@id": "https://w3id.org/gsbpm-skos/terms#DesignOutputsAndDissemination"
         },
         {
@@ -93,6 +75,9 @@
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#DesignProductionSystemsAndWorkflows"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Build"
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildCollectionInstruments"
@@ -116,6 +101,9 @@
           "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseProductionSystems"
         },
         {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Collect"
+        },
+        {
           "@id": "https://w3id.org/gsbpm-skos/terms#CreateFrameAndSelectSample"
         },
         {
@@ -126,6 +114,9 @@
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseCollection"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Process"
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#IntegrateData"
@@ -152,6 +143,9 @@
           "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseDataFiles"
         },
         {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Analyse"
+        },
+        {
           "@id": "https://w3id.org/gsbpm-skos/terms#PrepareDraftOutputs"
         },
         {
@@ -167,6 +161,9 @@
           "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseOutputs"
         },
         {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
+        },
+        {
           "@id": "https://w3id.org/gsbpm-skos/terms#UpdateOutputSystems"
         },
         {
@@ -180,6 +177,9 @@
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#ProvideUserSupport"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#Evaluate"
         },
         {
           "@id": "https://w3id.org/gsbpm-skos/terms#GatherEvaluationInputs"
@@ -331,294 +331,6 @@
       }
     },
     {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Design",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Design",
-      "termCode": "Design",
-      "description": "This phase describes the development and design activities, and any associated practical research work needed to define the statistical outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the statistical products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration. Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the statistical information. Additionally, outputs of design processes may form the basis for future standards at the organisational, national or international levels.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Design",
-      "skos:notation": "2",
-      "skos:definition": "This phase describes the development and design activities, and any associated practical research work needed to define the statistical outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the statistical products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration. Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the statistical information. Additionally, outputs of design processes may form the basis for future standards at the organisational, national or international levels.",
-      "skos:editorialNote": "This phase describes the development and design activities, and any associated practical research work needed to define the outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the data products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration.Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the information produced. Additionally, outputs of design processes may form the basis for future standards at the organisational, domain, national or international levels. The Design phase is broken down into six sub-processes (Figure 8), which are presented sequentially, from left to right, but can also occur in parallel, and can be iterative. Some approaches used to develop tools and systems involve iteration between sub-processes in the Design and Build phases.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignOutputsAndDissemination"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignVariables"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignCollection"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignFrameAndSample"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignProcessingAndAnalysis"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DesignProductionSystemsAndWorkflows"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Build",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Build",
-      "termCode": "Build",
-      "description": "This phase builds and tests the production solution to the point where it is ready for use in the “live” environment. The outputs of the Design phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible, and compliant with security requirements. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Build",
-      "skos:notation": "3",
-      "skos:definition": "This phase builds and tests the production solution to the point where it is ready for use in the “live” environment. The outputs of the Design phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible, and compliant with security requirements. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
-      "skos:editorialNote": "This phase builds and tests the production solution to the point where it is ready for use in the \"live\" environment. The outputs of the \"Design\" phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible. For outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildCollectionInstruments"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildProcessingAndAnalysisComponents"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildDisseminationComponents"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ConfigureWorkflows"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#TestProductionSystems"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#TestStatisticalBusinessProcess"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseProductionSystems"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Collect",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Collect",
-      "termCode": "Collect",
-      "description": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection approaches (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the Process phase. For statistical outputs produced regularly, this phase occurs in each iteration.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Collect",
-      "skos:notation": "4",
-      "skos:definition": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection approaches (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the Process phase. For statistical outputs produced regularly, this phase occurs in each iteration.",
-      "skos:editorialNote": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection modes (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the \"Process\" phase. For data outputs produced regularly, this phase occurs in each iteration.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#CreateFrameAndSelectSample"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#SetUpCollection"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#RunCollection"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseCollection"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Process",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Process",
-      "termCode": "Process",
-      "description": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). Some variables could be processed prior to others if they are required for data integration (e.g., geospatial variables if used for that purpose). The Process and Analyse phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the Process and Analyse phases may also commence before the Collect phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Process",
-      "skos:notation": "5",
-      "skos:definition": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). Some variables could be processed prior to others if they are required for data integration (e.g., geospatial variables if used for that purpose). The Process and Analyse phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the Process and Analyse phases may also commence before the Collect phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#IntegrateData"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ClassifyAndCode"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ReviewAndValidate"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#EditAndImpute"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#DeriveNewVariablesAndUnits"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#CalculateWeights"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#CalculateAggregates"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseDataFiles"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Analyse",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Analyse",
-      "termCode": "Analyse",
-      "description": "In this phase, statistical outputs are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable statistical analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the Design phase). For statistical outputs produced regularly, this phase occurs in every iteration. The Analyse phase and sub-processes are generic for all statistical outputs, regardless of how the data were sourced.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Analyse",
-      "skos:notation": "6",
-      "skos:definition": "In this phase, statistical outputs are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable statistical analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the Design phase). For statistical outputs produced regularly, this phase occurs in every iteration. The Analyse phase and sub-processes are generic for all statistical outputs, regardless of how the data were sourced.",
-      "skos:editorialNote": "In this phase, data are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the “Design” phase). For data series and other products produced regularly, this phase occurs in every iteration. The \"Analyse\" phase and sub-processes are generic for all data products, regardless of how the data were sourced.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#PrepareDraftOutputs"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ValidateOutputs"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#InterpretAndExplainOutputs"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ApplyDisclosureControl"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseOutputs"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Disseminate",
-      "termCode": "Disseminate",
-      "description": "This phase manages the release of the statistical data and their products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the statistical organisation. For statistical products produced regularly, this phase occurs in each iteration. Cataloguing and tagging released data and products using relevant metadata standards can greatly increase their discoverability and accessibility both internally and externally. International standards should be used as a norm to ensure that they can be found and consumed easily across a broad range of users. Linking data to geospatial classifications in particular can allow for detailed geographical presentation of outputs. While GSBPM conceives of archiving as taking place within the overarching Data Management and Metadata Management activities, its relevance to finalised outputs in this phase should be noted.",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Disseminate",
-      "skos:notation": "7",
-      "skos:definition": "This phase manages the release of the statistical data and their products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the statistical organisation. For statistical products produced regularly, this phase occurs in each iteration. Cataloguing and tagging released data and products using relevant metadata standards can greatly increase their discoverability and accessibility both internally and externally. International standards should be used as a norm to ensure that they can be found and consumed easily across a broad range of users. Linking data to geospatial classifications in particular can allow for detailed geographical presentation of outputs. While GSBPM conceives of archiving as taking place within the overarching Data Management and Metadata Management activities, its relevance to finalised outputs in this phase should be noted.",
-      "skos:editorialNote": "This phase manages the release of data products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the producing or disseminating organisation. For data produced regularly, this phase occurs in each iteration.",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#UpdateOutputSystems"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ProduceDisseminationProducts"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ReleaseDisseminationProducts"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#PromoteDisseminationProducts"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ProvideUserSupport"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
-      "@id": "https://w3id.org/gsbpm-skos/terms#Evaluate",
-      "@type": [
-        "DefinedTerm",
-        "skos:Concept"
-      ],
-      "name": "Evaluate",
-      "termCode": "Evaluate",
-      "description": "This phase manages the evaluation of a specific instance of a statistical business process, as opposed to the more general overarching activity of Quality Management described in Section V (Descriptions of overarching activities). It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the statistical production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the statistical business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For statistical outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well-established statistical business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the Specify Needs phase, or from some later phase (often the Collect phase).",
-      "inDefinedTermSet": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:prefLabel": "Evaluate",
-      "skos:notation": "8",
-      "skos:definition": "This phase manages the evaluation of a specific instance of a statistical business process, as opposed to the more general overarching activity of Quality Management described in Section V (Descriptions of overarching activities). It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the statistical production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the statistical business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For statistical outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well-established statistical business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the Specify Needs phase, or from some later phase (often the Collect phase).",
-      "skos:editorialNote": "This phase manages the evaluation of a specific instance of a business process, as opposed to the more general overarching process of quality management. It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For data outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well established business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the “Specify Needs” phase, or from some later phase (often the “Collect” phase)",
-      "skos:inScheme": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      },
-      "skos:narrower": [
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#GatherEvaluationInputs"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#ConductEvaluation"
-        },
-        {
-          "@id": "https://w3id.org/gsbpm-skos/terms#AgreeAnActionPlan"
-        }
-      ],
-      "skos:topConceptOf": {
-        "@id": "https://w3id.org/gsbpm-skos/terms"
-      }
-    },
-    {
       "@id": "https://w3id.org/gsbpm-skos/terms#IdentifyNeeds",
       "@type": [
         "DefinedTerm",
@@ -757,6 +469,49 @@
       }
     },
     {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Design",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Design",
+      "termCode": "Design",
+      "description": "This phase describes the development and design activities, and any associated practical research work needed to define the statistical outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the statistical products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration. Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the statistical information. Additionally, outputs of design processes may form the basis for future standards at the organisational, national or international levels.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Design",
+      "skos:notation": "2",
+      "skos:definition": "This phase describes the development and design activities, and any associated practical research work needed to define the statistical outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the statistical products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration. Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the statistical information. Additionally, outputs of design processes may form the basis for future standards at the organisational, national or international levels.",
+      "skos:editorialNote": "This phase describes the development and design activities, and any associated practical research work needed to define the outputs, variables, methodologies, collection instruments and operational processes, with due regard to other requirements such as security. It includes all the design elements needed to define or refine the data products or services identified in the business case. This phase specifies all relevant metadata, in accordance with the standards and corporate policies, ready for use later in the business process, as well as quality assurance procedures. For outputs produced on a regular basis, this phase usually occurs for the first iteration and whenever improvement actions are identified in the Evaluate phase of a previous iteration.Design activities make substantial use of international and national standards in order to reduce the length and cost of the design process, and enhance interoperability, comparability, etc. Organisations may reuse or adapt design elements from existing processes and consider geospatial aspects of data in the design to enhance the usability and value of the information produced. Additionally, outputs of design processes may form the basis for future standards at the organisational, domain, national or international levels. The Design phase is broken down into six sub-processes (Figure 8), which are presented sequentially, from left to right, but can also occur in parallel, and can be iterative. Some approaches used to develop tools and systems involve iteration between sub-processes in the Design and Build phases.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignOutputsAndDissemination"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignVariables"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignCollection"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignFrameAndSample"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignProcessingAndAnalysis"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DesignProductionSystemsAndWorkflows"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
       "@id": "https://w3id.org/gsbpm-skos/terms#DesignOutputsAndDissemination",
       "@type": [
         "DefinedTerm",
@@ -891,6 +646,52 @@
       },
       "skos:editorialNote": "This sub-process determines the workflow from data collection to dissemination, taking an overview of all the processes required within the whole production process and ensuring that they fit together efficiently with no gaps or redundancies. Various systems and databases are needed throughout the process. The GSBPM can be used as the basis of the business architecture layer when a data producing organisation has an existing enterprise architecture in place. The design might be adjusted to fit the organization. A general principle is to reuse processes and technology across many business processes, so existing data production solutions (e.g. services, systems and databases) should be examined first, to determine whether they are fit for purpose for this specific production process, then, if any gaps are identified, new solutions should be designed.",
       "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Build",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Build",
+      "termCode": "Build",
+      "description": "This phase builds and tests the production solution to the point where it is ready for use in the “live” environment. The outputs of the Design phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible, and compliant with security requirements. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Build",
+      "skos:notation": "3",
+      "skos:definition": "This phase builds and tests the production solution to the point where it is ready for use in the “live” environment. The outputs of the Design phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible, and compliant with security requirements. For statistical outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
+      "skos:editorialNote": "This phase builds and tests the production solution to the point where it is ready for use in the \"live\" environment. The outputs of the \"Design\" phase are assembled and configured in this phase to create the complete operational environment to run the process. New services are built by exception, created in response to gaps in the existing catalogue of services sourced from within the organisation and externally. These new services are constructed to be broadly reusable in alignment with the business architecture of the organisation where possible. For outputs produced on a regular basis, this phase usually occurs for the first iteration, following a review or a change in methodology or technology, rather than for every iteration.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildCollectionInstruments"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildProcessingAndAnalysisComponents"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ReuseOrBuildDisseminationComponents"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ConfigureWorkflows"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#TestProductionSystems"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#TestStatisticalBusinessProcess"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseProductionSystems"
+        }
+      ],
+      "skos:topConceptOf": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
     },
@@ -1053,6 +854,43 @@
       }
     },
     {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Collect",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Collect",
+      "termCode": "Collect",
+      "description": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection approaches (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the Process phase. For statistical outputs produced regularly, this phase occurs in each iteration.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Collect",
+      "skos:notation": "4",
+      "skos:definition": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection approaches (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the Process phase. For statistical outputs produced regularly, this phase occurs in each iteration.",
+      "skos:editorialNote": "This phase collects or gathers all necessary information (e.g. data, metadata and paradata), using different collection modes (e.g. acquisition, collection, extraction, transfer), and loads them into the appropriate environment for further processing. Whilst it can include validation of data set formats, it does not include any transformations of the data themselves, as these are all done in the \"Process\" phase. For data outputs produced regularly, this phase occurs in each iteration.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#CreateFrameAndSelectSample"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#SetUpCollection"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#RunCollection"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseCollection"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
       "@id": "https://w3id.org/gsbpm-skos/terms#CreateFrameAndSelectSample",
       "@type": [
         "DefinedTerm",
@@ -1140,6 +978,54 @@
       },
       "skos:editorialNote": "This sub-process includes loading the collected data and metadata into a suitable electronic environment for further processing. It may include manual or automatic data capture, for example, using clerical staff or optical character recognition tools to extract information from paper questionnaires, or converting the formats of files or encoding the variables received from other organisations. It may also include analysis of the metadata and paradata associated with collection to ensure the collection activities have met requirements. In cases where there is a physical collection instrument, such as a paper questionnaire, which is not needed for further processing, this subprocess manages the archiving of that material. When the collection instrument uses software such as an API or an app, this sub-process also includes the versioning and archiving of these. Similarly, information regarding hardware used as instrumentation should be described and the information archived.",
       "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Process",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Process",
+      "termCode": "Process",
+      "description": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). Some variables could be processed prior to others if they are required for data integration (e.g., geospatial variables if used for that purpose). The Process and Analyse phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the Process and Analyse phases may also commence before the Collect phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Process",
+      "skos:notation": "5",
+      "skos:definition": "This phase describes the processing of input data and their preparation for analysis. It is made up of sub-processes that integrate, classify, check, clean, and transform input data, so that they can be analysed and disseminated as statistical outputs. For statistical outputs produced regularly, this phase occurs in each iteration. The sub-processes in this phase can apply to data from both statistical and non-statistical sources (with the possible exception of sub-process 5.6 (Calculate weights), which is usually specific to survey data). Some variables could be processed prior to others if they are required for data integration (e.g., geospatial variables if used for that purpose). The Process and Analyse phases can be iterative and parallel. Analysis can reveal a broader understanding of the data, which might make it apparent that additional processing is needed. Sometimes the estimates being processed might be already published aggregates (undertaken according to a Revision Policy). Activities within the Process and Analyse phases may also commence before the Collect phase is completed. This enables the compilation of provisional results where timeliness is an important concern for users, and increases the time available for analysis.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#IntegrateData"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ClassifyAndCode"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ReviewAndValidate"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#EditAndImpute"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#DeriveNewVariablesAndUnits"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#CalculateWeights"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#CalculateAggregates"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseDataFiles"
+        }
+      ],
+      "skos:topConceptOf": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
     },
@@ -1325,6 +1211,46 @@
       }
     },
     {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Analyse",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Analyse",
+      "termCode": "Analyse",
+      "description": "In this phase, statistical outputs are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable statistical analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the Design phase). For statistical outputs produced regularly, this phase occurs in every iteration. The Analyse phase and sub-processes are generic for all statistical outputs, regardless of how the data were sourced.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Analyse",
+      "skos:notation": "6",
+      "skos:definition": "In this phase, statistical outputs are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable statistical analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the Design phase). For statistical outputs produced regularly, this phase occurs in every iteration. The Analyse phase and sub-processes are generic for all statistical outputs, regardless of how the data were sourced.",
+      "skos:editorialNote": "In this phase, data are produced and examined in detail. It includes preparing statistical content (including commentary, technical notes, etc.), and ensuring outputs are “fit for purpose” prior to dissemination to users. This phase also includes the sub-processes and activities that enable analysts to understand the data and the statistics produced. The outputs of this phase could also be used as an input to other sub-processes (e.g. analysis of new sources as input to the “Design” phase). For data series and other products produced regularly, this phase occurs in every iteration. The \"Analyse\" phase and sub-processes are generic for all data products, regardless of how the data were sourced.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#PrepareDraftOutputs"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ValidateOutputs"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#InterpretAndExplainOutputs"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ApplyDisclosureControl"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#FinaliseOutputs"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
       "@id": "https://w3id.org/gsbpm-skos/terms#PrepareDraftOutputs",
       "@type": [
         "DefinedTerm",
@@ -1440,6 +1366,46 @@
       }
     },
     {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Disseminate",
+      "termCode": "Disseminate",
+      "description": "This phase manages the release of the statistical data and their products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the statistical organisation. For statistical products produced regularly, this phase occurs in each iteration. Cataloguing and tagging released data and products using relevant metadata standards can greatly increase their discoverability and accessibility both internally and externally. International standards should be used as a norm to ensure that they can be found and consumed easily across a broad range of users. Linking data to geospatial classifications in particular can allow for detailed geographical presentation of outputs. While GSBPM conceives of archiving as taking place within the overarching Data Management and Metadata Management activities, its relevance to finalised outputs in this phase should be noted.",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Disseminate",
+      "skos:notation": "7",
+      "skos:definition": "This phase manages the release of the statistical data and their products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the statistical organisation. For statistical products produced regularly, this phase occurs in each iteration. Cataloguing and tagging released data and products using relevant metadata standards can greatly increase their discoverability and accessibility both internally and externally. International standards should be used as a norm to ensure that they can be found and consumed easily across a broad range of users. Linking data to geospatial classifications in particular can allow for detailed geographical presentation of outputs. While GSBPM conceives of archiving as taking place within the overarching Data Management and Metadata Management activities, its relevance to finalised outputs in this phase should be noted.",
+      "skos:editorialNote": "This phase manages the release of data products to users. It includes all activities associated with assembling and releasing a range of static and dynamic products via a range of channels. These activities support users to access and use the products released by the producing or disseminating organisation. For data produced regularly, this phase occurs in each iteration.",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#UpdateOutputSystems"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ProduceDisseminationProducts"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ReleaseDisseminationProducts"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#PromoteDisseminationProducts"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ProvideUserSupport"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
       "@id": "https://w3id.org/gsbpm-skos/terms#UpdateOutputSystems",
       "@type": [
         "DefinedTerm",
@@ -1548,6 +1514,40 @@
         "@id": "https://w3id.org/gsbpm-skos/terms#Disseminate"
       },
       "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      }
+    },
+    {
+      "@id": "https://w3id.org/gsbpm-skos/terms#Evaluate",
+      "@type": [
+        "DefinedTerm",
+        "skos:Concept"
+      ],
+      "name": "Evaluate",
+      "termCode": "Evaluate",
+      "description": "This phase manages the evaluation of a specific instance of a statistical business process, as opposed to the more general overarching activity of Quality Management described in Section V (Descriptions of overarching activities). It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the statistical production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the statistical business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For statistical outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well-established statistical business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the Specify Needs phase, or from some later phase (often the Collect phase).",
+      "inDefinedTermSet": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:prefLabel": "Evaluate",
+      "skos:notation": "8",
+      "skos:definition": "This phase manages the evaluation of a specific instance of a statistical business process, as opposed to the more general overarching activity of Quality Management described in Section V (Descriptions of overarching activities). It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the statistical production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the statistical business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For statistical outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well-established statistical business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the Specify Needs phase, or from some later phase (often the Collect phase).",
+      "skos:editorialNote": "This phase manages the evaluation of a specific instance of a business process, as opposed to the more general overarching process of quality management. It can take place at the end of the instance of the process, but can also be done on an ongoing basis during the production process. It relies on inputs gathered throughout the different phases. It includes evaluating the success of a specific instance of the business process, drawing on a range of quantitative and qualitative inputs, and identifying and prioritising potential improvements. For data outputs produced regularly, evaluation should, at least in theory, occur for each iteration, determining whether future iterations should take place, and if so, whether any improvements should be implemented. However, in some cases, particularly for regular and well established business processes, evaluation might not be formally carried out for each iteration. In such cases, this phase can be seen as providing the decision as to whether the next iteration should start from the “Specify Needs” phase, or from some later phase (often the “Collect” phase)",
+      "skos:inScheme": {
+        "@id": "https://w3id.org/gsbpm-skos/terms"
+      },
+      "skos:narrower": [
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#GatherEvaluationInputs"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#ConductEvaluation"
+        },
+        {
+          "@id": "https://w3id.org/gsbpm-skos/terms#AgreeAnActionPlan"
+        }
+      ],
+      "skos:topConceptOf": {
         "@id": "https://w3id.org/gsbpm-skos/terms"
       }
     },

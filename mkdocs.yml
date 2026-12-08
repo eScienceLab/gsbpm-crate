@@ -44,6 +44,8 @@ plugins:
           wrappingWidth: 120
           minNodeWidth: 120
 markdown_extensions:
+  # heading anchors such as { #IdentifyNeeds } on the terms page (hooks/terms.py)
+  - attr_list
   - admonition
   - toc:
       permalink: true
